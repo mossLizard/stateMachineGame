@@ -20,13 +20,13 @@ if __name__ == "__main__"  :
   o_board = board(root)
   o_timeline = timeline(root)
   o_adjust = adjuster(root)
-  o_board.superframe.grid(row = 0, column = 0)
-  o_adjust.superframe.grid(row = 0, column = 1)
-  o_timeline.superframe.grid(row = 1, column = 0, columnspan = 2)
+  o_board.superframe.grid(row = 0, column = 0, columnspan = 1, sticky = "nw")
+  o_adjust.superframe.grid(row = 0, column = 1, sticky = "ne")
+  o_timeline.superframe.grid(row = 1, column = 0, columnspan = 3, sticky = "s")
   root.columnconfigure(0, weight=1)
-  root.columnconfigure(1, weight=10)
+  root.columnconfigure(1, weight=0)
   root.rowconfigure(0, weight=1)
-  root.rowconfigure(1, weight=10)
+  root.rowconfigure(1, weight=0)
     
   print("READY")
   # MAIN
