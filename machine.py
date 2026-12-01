@@ -3,10 +3,15 @@ from mechParts import *
 class machine():
   currentStateName = None
   puzzle = puzzle(isDummy = True) #dummy puzzle
-  allStates = {}
-  allTransitions = {}
-  mechParameters = {}
+  allStates = {} # ALL states tracked by the machine; indexed by name
+  allTransitions = {} # transitions to new states; indexed by origin state name
+  mechParameters = {} # maths inputs
   flags = {}
+    # mismatch : Found a mismatch in this test case
+    # fellInThePit : Entered a "pit" state that has no exit transitions.
+    # breakpoint : reached a breakpoint; pause unless in verifying stage
+    # autoplaying : If true, the machine advances to the next test case automatically.
+    # verifying : True when the machine is running test cases in the background to verify a solution.
   def __init__(self):
     super()
     
