@@ -7,4 +7,15 @@ from machine import *
 
 print("READY - mechTester")
 if __name__ == "__main__"  :
+  machine.addState("Zero")
+  machine.addState("One")
+  machine.addState("Two")
+  machine.addState("Three")
+  machine.addTransition("Zero","One", "PLUS")
+  machine.addTransition("One","Two", "PLUS")
+  machine.addTransition("Two","Three", "PLUS")
+  machine.addTransition("Three","Two", "MINUS")
+  machine.addTransition("Two","One", "MINUS")
+  machine.addTransition("One","Zero", "MINUS")
   print(machine.allStates)
+  print(machine.allTransitions)

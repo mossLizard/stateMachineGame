@@ -1,15 +1,30 @@
 from mechParts import *
 
 class machine():
-  currentState = None
+  currentStateName = None
   puzzle = puzzle(isDummy = True) #dummy puzzle
   allStates = {}
   allTransitions = {}
   mechParameters = {}
-  def addState(stateName, stateData):
-    pass
-  def moveTransition(oldOrigin, transIndex, origin = None, destination = None):
-    print("Moving transition", oldOrigin, ":", transIndex)
+  flags = {}
+  def __init__(self):
+    super()
+    
+  def addState(self, stateName, stateData = {}):
+    self.allStates[stateName] = mechState(stateName)
+    if len(allStates) <= 1:
+      self.currentStateName = stateName
+  
+  def addTransition(self, origin, destination, trigger):
+    originNode = list()
+    if origin in self.allTransitions:
+      originNode = self.allTransitions[origin]
+    newTransition = mechTrans(self.allStates[origin], self.allStates[destination])
+    originNode.append(newTransition)
+    self.allTransitions[origin] = originNode
+    
+  def moveTransition(self, oldOrigin, transIndex, origin = None, destination = None):
+    print("Moving transition", oldOrigin, ">", transIndex)
     if type(destination) == "string":
       print(" Assigning DESTINATION", destination)
     elif type(origin) == "string":
@@ -18,7 +33,15 @@ class machine():
   def setParamsFromState(self, stateName):
     pass
     
+  def test_getCurrentState(self):
+    print(currentState)
+  def takeStep(self, trigger):
+    print("  TRIG",trigger)
+    matchingTransitions = list()
+    if currentStateName in matchingTransitions:
+      matchingTransitions = allTransitions[currentStateName]
+    else:
+      self.flags["fellInThePit"] = True
     
-  def takeStep():
-    pass
     # get current state
+machine = machine()

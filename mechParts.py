@@ -30,6 +30,16 @@ class mechTrans():
   isLocked = False
   conditionType = "None"
   conditionVar = "A"
+  def __init__(self, origin, destination, trigger):
+    if(origin == None or destination == None):
+      raise Exception("Did not supply destination or origin for transition!")
+    print("Creating new transition (", origin, ">", destination, ")")
+    self.origin = origin
+    self.destination = destination
+    
+  def __str__(self):
+    sto = "Transition ({origin} > {dest})"
+    return sto.format(origin = self.origin, dest = self.destination)
 
 class mechState():
   name = "STATE"
@@ -41,10 +51,15 @@ class mechState():
   def __init__(self, name):
     print("Creating new machine state", name)
     self.name = name
-    isEssential = False
-    isLocked = False
-    paraSet = {}
+    self.isEssential = False
+    self.isLocked = False
+    self.paraSet = {}
+  def rename(self, newName):
+    self.name = newName
   def addParameterOverride(self, paraname, value):
-    paraSet[paraname] = value
-  def removeParameterOverride(Self, paraname):
-    paraSet.pop(paraname)
+    self.paraSet[paraname] = value
+  def removeParameterOverride(self, paraname):
+    self.paraSet.pop(paraname)
+  def __str__(self):
+    sto = "State {name}"
+    return sto.format(name = self.name)
