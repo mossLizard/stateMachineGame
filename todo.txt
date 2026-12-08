@@ -1,0 +1,59 @@
+finish machine
+  takeStep
+    get current state
+    run pin eval on current state
+    get origin transitions for current state
+      filter by trigger
+      filter by priority
+      throw if more than 1 result
+    take transition
+    run pin eval on transition
+    check test case
+    check / update flags
+    return data
+  housekeeping
+    list states / transitions
+    remove state
+    remove transition
+    
+  starting state
+    "make starting state" button
+
+side panel
+  State name / ori->dest
+    dropdown?
+  State:
+    State name
+    transition count
+    "Add transition" button
+    "Make starting state" button
+    "Move on diagram" button
+    "Remove state" button
+    Output pins
+  Transition:
+    Origin
+    Destination
+    "Set Ori" / "Set Dest" button
+    
+
+state display
+  draw state on canvas
+    circle state
+    big label for title
+    smol label for pins
+  draw transitions on canvas
+    from: spot on circle closest to destination
+      statePos + (norm(transVector)*stateRadius)
+    label for Trig/Out
+    label for priority & blocker
+      (!) TEMP < 90
+  get clicked item
+    check states
+    check transitions
+  click detection and interpretation
+    normally: select item
+    if making / moving a state: ignore hits, set as position
+    if making a transition: ignore transition hits, set nearest state as dest
+  move state
+    x/y boxes maybe?
+  
