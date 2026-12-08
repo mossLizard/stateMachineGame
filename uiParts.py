@@ -1,4 +1,5 @@
 import tkinter as tk
+import tkinter.font as tkFont
 #from util import *
 
 class board():
@@ -14,14 +15,54 @@ class board():
   def clear(self):
     pass
 
+
+
+
 class timestrip():
   root = None
-  def __init__(self, root):
+  segments = list()
+  timelineFont = None
+  def __init__(self, root, row):
     self.root = root
     superframe = tk.Frame(root, height=30, width = 500)
     self.superframe = superframe
-    self.testLabel = tk.Label(superframe, text = "test")
-    self.testLabel.pack()
+    #self.testLabel = tk.Label(superframe, text = "test")
+    #self.testLabel.pack()
+    self.row = row
+    #self.timelineFont = tkFont.Font(family="Courier", size=8)
+  def adjustCols(self, length):
+    for i in range(0,length):
+      self.root.columnconfigure(i, minsize=24)
+  def makeSegment(self, thisInput):
+    isBlankSegment = (thisInput == "None" or thisInput == None)
+    if isBlankSegment:
+      return(tk.Label(self.root, relief = tk.RIDGE, borderwidth = 1, text = "☉"))
+    else:
+      return(tk.Label(self.root, relief = tk.RAISED, borderwidth = 1, text = thisInput))
+  def clear(self):
+    for seg in segments:
+      seg.destroy()
+  def popMetronome(self, length):
+    pass
+  def populate(self, inbox, style = "text"):
+    lastInput = "None"
+    segments = list()
+    segmentLength = list() # how many time steps each input lasts
+    for i in range(0,len(inbox)):
+      thisInput = inbox[i]
+      if i == 0 or thisInput != lastInput: # always draw first segment
+        thisSegment = self.makeSegment(thisInput)
+        segments.append(thisSegment)
+        segmentLength.append(1)
+      elif thisInput == lastInput:
+        segmentLength[len(segmentLength)-1] = segmentLength[len(segmentLength)-1] + 1
+      lastInput = thisInput
+    stepAcc = 0
+    for i in range(0,len(segments)):
+      print(segmentLength[i], "x", segments[i])
+      segments[i].config(width=4*segmentLength[i])
+      segments[i].grid(row = self.row, column = stepAcc, columnspan = segmentLength[i])
+      stepAcc = stepAcc + segmentLength[i]
 
 class timelineControls():
   root = None
@@ -50,24 +91,27 @@ class timeline():
     self.controls = timelineControls(superframe)
     self.controls.packButtons()
     self.controls.superframe.grid(row = 0, column = 0, sticky = "nw")
-    self.bars = tk.LabelFrame(superframe)
+    self.bars = tk.LabelFrame(superframe, relief = tk.SUNKEN, borderwidth = 2)
     self.visualFrame = tk.LabelFrame(superframe, text = "Visualiser", relief = tk.RIDGE, borderwidth = 2)
     self.visual = tk.Canvas(self.visualFrame, height=90, width=120)
     self.visual.pack(fill = "both", pady = 3)
     self.bars.grid(row = 0, column = 1)
     self.visualFrame.grid(row = 0, column = 2, sticky = "e")
-    superframe.columnconfigure(0, minsize=80)
-    superframe.columnconfigure(1, minsize=350)
-    superframe.columnconfigure(2, minsize=120)
+    superframe.columnconfigure(0, minsize=32)
+    superframe.columnconfigure(1, minsize=32)
+    superframe.columnconfigure(2, minsize=32)
     #superframe.rowconfigure(0, weight=1, minsize=60)
     #self.scrollbar = tk.Scrollbar(self.superframe)
     #self.scrollbar.pack()
     print("Timeline object initialised!")
   def testPop(self):
     self.strips = list()
+    testStrip = ("a","b","b","a","a","b","None","None","None","a","a","b","b","b","a")
     for i in range(0,3):
-      self.strips.append(timestrip(self.bars))
-      self.strips[i].superframe.pack()
+      self.strips.append(timestrip(self.bars, i))
+      self.strips[i].populate(testStrip)
+      #self.strips[i].superframe.grid(row=0,column = i)
+    self.strips[i].adjustCols(15)
   ## populate timeline based on lists o inputs and outputs
   def populate(self, rang, inbox, outbox, pins = list()):
     pass
