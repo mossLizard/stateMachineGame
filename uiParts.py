@@ -1,20 +1,40 @@
 import tkinter as tk
 import tkinter.font as tkFont
 from util import *
+import stampUtil
+
 
 class board():
   root = None
   #superframe = tk.LabelFrame()
   #canvas = tk.Canvas()
+  trackedIDs = []
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text = "Board", relief = tk.SUNKEN, borderwidth = 5)
     self.canvas = tk.Canvas(self.superframe)
     self.canvas.pack()
     print("Board object initialised!")
-  def drawStateCircle(self, pos, 
-  def clear(self):
+  def refresh(self):
     pass
+  def drawStateCircle(self, state, pos, isActive = False):
+    print("Printing state", state)
+    circlePoints = list()
+    circleRes = 36
+    for i in range(0,circleRes):
+      circlePoints.append(vec2(50,0).rotated_deg(720/circleRes))
+    circle = stampUtil.stamp(pos)
+    circle.loadStamp("open")
+    circle.append(circlePoints)
+    #outputIDs[i] = canvas.create_polygon(*tmpCoordList,
+    #  fill = thisFill, outline = outlineColor)
+    self.trackedIDs.append(circle.draw(self.canvas))
+    #print(self.trackedIDs)
+    #print(circlePoints)
+  def clear(self):
+    for i in range(len(self.trackedIDs)):
+      self.canvas.delete(self.trackedIDs[i])
+    print("Board cleared")
 
 
 

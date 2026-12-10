@@ -38,6 +38,8 @@ class vec2():
     return int(self.length())
   def __str__(self):
     return("("+ str(self.x) + ", " + str(self.y) + ")")
+  def __repr__(self):
+    return("("+ str(self.x) + ", " + str(self.y) + ")")
   def __print__(self):
     return("("+ str(self.x) + ", " + str(self.y) + ")")
   def __add__(self, other):

@@ -30,8 +30,10 @@ if __name__ == "__main__"  :
   root.rowconfigure(1, weight=0)
 
   o_timeline.testPop()
+  o_board.clear()
+  o_board.drawStateCircle(mechState("TEST"),vec2(60,60))
   
-  print(testMssg)
+  #print(testMssg)
   print("READY")
   # MAIN
   root.mainloop()

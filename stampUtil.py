@@ -84,7 +84,7 @@ class stamp():
     return outputList
   
   def draw(self, canvas, ofset = vec2(0,0), fillOverride = -99, bgColor = '#ffffff'):
-    #print('DRAWING STAMP AT ', self.position)
+    print('DRAWING STAMP AT ', self.position)
     #print(self.scale)
     fillColor = self.fillColor
     outlineColor = self.outlineColor
