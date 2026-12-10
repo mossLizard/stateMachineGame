@@ -1,7 +1,8 @@
 #PLEASE
 
 import tkinter as tk
-import tkinter.ttk as ttk
+from tkinter import messagebox # why does this need to be separate.
+#import tkinter.ttk as ttk
 from util import * # reusing a vec2 thing I made for a previous project
 
 from mechParts import *
@@ -14,7 +15,7 @@ if __name__ == "__main__"  :
   root.geometry('720x540')
   root.minsize(600,400)
   root.title("PLEease")
-  monospaceFont = ("Courier", 10, "normal")
+  #monospaceFont = ("Courier", 10, "normal")
 
   o_machine = None
   o_board = board(root)
@@ -29,7 +30,8 @@ if __name__ == "__main__"  :
   root.rowconfigure(1, weight=0)
 
   o_timeline.testPop()
-    
+  
+  print(testMssg)
   print("READY")
   # MAIN
   root.mainloop()

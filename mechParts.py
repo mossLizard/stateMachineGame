@@ -7,7 +7,7 @@ class solution():
   puzzlePath = ""
   solutionSubPath = ""
   def __init__(self, path = "", subPath = ""):
-    pass
+    super()
 
 class puzzle():
   name = ""
@@ -21,11 +21,47 @@ class puzzle():
   def genTestCase(self, index, ofset, delay):
     return {"NYI"}
 
+class comparison():
+  left = "MEM"
+  right = 0
+  op = "EQUAL" # EQUAL LESS GREATER NOTEQUAL
+  def __init__(self, left, right, op = "EQUAL"):
+    super()
+    if type(left) == "string":
+      self.left = left
+    else:
+      self.left = int(left)
+    if type(left) == "string":
+      self.right = right
+    else:
+      self.right = int(right)
+    self.op = op
+
+# an equation that sets a pin to a vlaue
+class pinSet():
+  pin = "MEM"
+  left = "MEM"
+  op = "ADD" # ADD SUB MUL MIN MAX
+  right = 1
+  def __init__(self, pin, left, right, op = "ADD"):
+    super()
+    self.pin = pin
+    if type(left) == "string":
+      self.left = left
+    else:
+      self.left = int(left)
+    if type(left) == "string":
+      self.right = right
+    else:
+      self.right = int(right)
+    self.op = op
+
 class mechTrans():
   origin = "" # state name
   destination = ""
   trigger = ""
   output = ""
+  priority = "HIGH"
   isVital = False
   isLocked = False
   conditionType = "None"
