@@ -51,17 +51,28 @@ class machine():
         self.pins[pinSet.pin] = min(left, right)
       elif inSet.op == "MAX":
         self.pins[pinSet.pin] = max(left, right)
-    
+  
+  def runTransition(self, transition):
+    self.currentStateName = transition.destination.name
+    self.output = transition.output
+    self.flags["needTransition"] = False
+    if transition.pin != None:
+      self.runPinSet(transition.pin)
+  
   def addState(self, stateName, stateData = {}):
     self.allStates[stateName] = mechState(stateName)
-    if len(allStates) <= 1:
+    if len(self.allStates) <= 1:
       self.currentStateName = stateName
+      print("  Machine now starts at state",stateName)
   
-  def addTransition(self, origin, destination, trigger):
+  def addTransition(self, origin, destination, trigger, output = "NONE"):
     originNode = list()
     if origin in self.allTransitions:
       originNode = self.allTransitions[origin]
-    newTransition = mechTrans(self.allStates[origin], self.allStates[destination])
+    newTransition = mechTrans(
+      self.allStates[origin],
+      self.allStates[destination],
+      trigger, output)
     originNode.append(newTransition)
     self.allTransitions[origin] = originNode
     
@@ -79,16 +90,18 @@ class machine():
     print()
   
   def takeStep(self, trigger, loud = True):
+    currentStateName = self.currentStateName
     if loud:
-      print("  TRIG", trigger)
-      print("  PINS", self.pins)
-    self.setPinsFromState(currentStateName)
+      print(str.format("STEP: {state}{pins} * {trigger}",
+                       state = currentStateName,
+                       trigger = trigger,
+                       pins = self.pins))
     matchingTransitions = list()
     trans_high = list()
     trans_mid = list()
     trans_low = list()
-    if currentStateName in matchingTransitions: # get list of exit transitions
-      matchingTransitions = allTransitions[currentStateName]
+    if currentStateName in self.allTransitions: # get list of exit transitions
+      matchingTransitions = self.allTransitions[currentStateName]
       # filter by trigger
       for thisTrans in matchingTransitions:
         if (thisTrans.trigger == trigger):
@@ -101,12 +114,45 @@ class machine():
           else: # HIGH
             trans_high.append(thisTrans)
       if loud:
-        print("  POSSIBLE TRANSITIONS", len(matchingTransitions))
-        print("  HIGH", trans_high)
-        print("  MID ", trans_mid)
-        print("  LOW ", trans_low)
+        print("  No. of TRANSITIONS FROM", currentStateName, ":", len(matchingTransitions))
+        print("  VALID HIGH", trans_high)
+        print("  VALID MID ", trans_mid)
+        print("  VALID LOW ", trans_low)
+      self.flags["needTransition"] = True
+      if self.flags["needTransition"]:
+        for trh in trans_high:
+          if trh.condition == None:
+            self.runTransition(trh)
+            break
+          thisEval = self.runCompare(trh.condition)
+          if thisEval:
+            self.runTransition(trh)
+            break
+      if self.flags["needTransition"]: #will be false if a transition was taken earlier
+        for trm in trans_mid:
+          if trm.condition == None:
+            self.runTransition(trm)
+            break
+          thisEval = self.runCompare(trm.condition)
+          if thisEval:
+            self.runTransition(trm)
+            break
+      if self.flags["needTransition"]:
+        for trl in trans_low:
+          if trl.condition == None:
+            self.runTransition(trl)
+            break
+          thisEval = self.runCompare(trl.condition)
+          if thisEval:
+            self.runTransition(trl)
+            break
+      if loud:
+        print(str.format("  {state}{pins}",state = self.currentStateName,pins = self.pins))
+
+
+          
     else:
       self.flags["fellInThePit"] = True
+      print("I FELL IN IT, THE PIT")
     
-    # get current state
 machine = machine()

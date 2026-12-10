@@ -59,23 +59,32 @@ class pinSet():
 class mechTrans():
   origin = "" # state name
   destination = ""
-  trigger = ""
-  output = ""
+  trigger = "NONE"
+  output = "NONE"
   priority = "HIGH"
   isVital = False
   isLocked = False
-  conditionType = "None"
-  conditionVar = "A"
-  def __init__(self, origin, destination, trigger):
+  condition = None
+  pin = None
+  def __init__(self, origin, destination, trigger="NONE", output = "NONE"):
     if(origin == None or destination == None):
       raise Exception("Did not supply destination or origin for transition!")
     print("Creating new transition (", origin, ">", destination, ")")
     self.origin = origin
     self.destination = destination
+    self.trigger = trigger
+    self.output = output
+    self.pin = None
     
   def __str__(self):
-    sto = "Transition ({origin} > {dest})"
-    return sto.format(origin = self.origin, dest = self.destination)
+    sto = "Transition ({origin} --{trigger}/{output}-> {dest})"
+    return sto.format(
+      origin = self.origin,
+      dest = self.destination,
+      trigger = self.trigger,
+      output = self.output)
+  def __repr__(self):
+    return str(self)
 
 class mechState():
   name = "STATE"
@@ -99,3 +108,5 @@ class mechState():
   def __str__(self):
     sto = "State {name}"
     return sto.format(name = self.name)
+  def __repr__(self):
+    return str(self)
