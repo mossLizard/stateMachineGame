@@ -8,6 +8,7 @@ class board():
   root = None
   #superframe = tk.LabelFrame()
   #canvas = tk.Canvas()
+  stamps = []
   trackedIDs = []
   def __init__(self, root):
     self.root = root
@@ -16,7 +17,8 @@ class board():
     self.canvas.pack()
     print("Board object initialised!")
   def refresh(self):
-    pass
+    for dh in trackedIDs:
+      pass
   def drawStateCircle(self, state, pos, isActive = False):
     print("Printing state", state)
     circlePoints = list()
@@ -28,6 +30,7 @@ class board():
     circle.append(circlePoints)
     #outputIDs[i] = canvas.create_polygon(*tmpCoordList,
     #  fill = thisFill, outline = outlineColor)
+    self.stamps.append(circle)
     self.trackedIDs.append(circle.draw(self.canvas))
     #print(self.trackedIDs)
     #print(circlePoints)
@@ -35,6 +38,7 @@ class board():
     for i in range(len(self.trackedIDs)):
       self.canvas.delete(self.trackedIDs[i])
     print("Board cleared")
+    print(self.stamps)
 
 
 

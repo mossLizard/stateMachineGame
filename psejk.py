@@ -28,6 +28,7 @@ o_machine = None
 
 
 class bigScreen():
+  superframe = tk.Frame()
   canvas = tk.Canvas()
   width = 400
   height = 400
@@ -43,7 +44,8 @@ class bigScreen():
   stampElements = []
   # list of stamps
   def __init__(self, frame, width, height):
-    self.canvas=tk.Canvas(frame, width = width, height = height, bg='#ffffff')
+    self.superframe = tk.Frame(frame)
+    self.canvas=tk.Canvas(self.superframe, width = width, height = height, bg='#ffffff')
     self.width = width
     self.height = height
     self.canvas.bind("<Button-1>", self.event_click)
