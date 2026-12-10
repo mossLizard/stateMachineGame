@@ -27,11 +27,11 @@ class comparison():
   op = "EQUAL" # EQUAL LESS GREATER NOTEQUAL
   def __init__(self, left, right, op = "EQUAL"):
     super()
-    if type(left) == "string":
+    if type(left) == str:
       self.left = left
     else:
       self.left = int(left)
-    if type(left) == "string":
+    if type(left) == str:
       self.right = right
     else:
       self.right = int(right)
@@ -46,11 +46,11 @@ class pinSet():
   def __init__(self, pin, left, right, op = "ADD"):
     super()
     self.pin = pin
-    if type(left) == "string":
+    if type(left) == str:
       self.left = left
     else:
       self.left = int(left)
-    if type(left) == "string":
+    if type(left) == str:
       self.right = right
     else:
       self.right = int(right)

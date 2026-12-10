@@ -1,6 +1,6 @@
 import tkinter as tk
 import tkinter.font as tkFont
-#from util import *
+from util import *
 
 class board():
   root = None
@@ -12,6 +12,7 @@ class board():
     self.canvas = tk.Canvas(self.superframe)
     self.canvas.pack()
     print("Board object initialised!")
+  def drawStateCircle(self, pos, 
   def clear(self):
     pass
 

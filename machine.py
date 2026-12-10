@@ -6,7 +6,7 @@ class machine():
   allStates = {} # ALL states tracked by the machine; indexed by name
   allTransitions = {} # transitions to new states; indexed by origin state name
   mechParameters = {} # maths inputs
-  pins = {"MEM" : 0} # i/o puzzle pins. Always includes MEM.
+  pins = {"MEM" : 0, "TICK" : 0} # i/o puzzle pins. Always includes MEM.
   flags = {}
     # mismatch : Found a mismatch in this test case
     # fellInThePit : Entered a "pit" state that has no exit transitions.
@@ -17,10 +17,10 @@ class machine():
     super()
 
   def readPinOrKeep(self, val):
-    if type(val) == "int" or type(val) == "float":
-      return int(compare.left)
-    elif val in pins:
-      return pins[compare.left]
+    if (type(val) == int) or (type(val) == float):
+      return int(val)
+    elif val in self.pins:
+      return self.pins[val]
 
   def runCompare(self, compare):
     left = self.readPinOrKeep(compare.left)
@@ -91,6 +91,7 @@ class machine():
   
   def takeStep(self, trigger, loud = True):
     currentStateName = self.currentStateName
+    self.output = "NONE"
     if loud:
       print(str.format("STEP: {state}{pins} * {trigger}",
                        state = currentStateName,
@@ -119,36 +120,23 @@ class machine():
         print("  VALID MID ", trans_mid)
         print("  VALID LOW ", trans_low)
       self.flags["needTransition"] = True
-      if self.flags["needTransition"]:
-        for trh in trans_high:
-          if trh.condition == None:
-            self.runTransition(trh)
-            break
-          thisEval = self.runCompare(trh.condition)
-          if thisEval:
-            self.runTransition(trh)
-            break
-      if self.flags["needTransition"]: #will be false if a transition was taken earlier
-        for trm in trans_mid:
-          if trm.condition == None:
-            self.runTransition(trm)
-            break
-          thisEval = self.runCompare(trm.condition)
-          if thisEval:
-            self.runTransition(trm)
-            break
-      if self.flags["needTransition"]:
-        for trl in trans_low:
-          if trl.condition == None:
-            self.runTransition(trl)
-            break
-          thisEval = self.runCompare(trl.condition)
-          if thisEval:
-            self.runTransition(trl)
-            break
+      for trans_subset in (trans_high, trans_mid, trans_low):
+        if self.flags["needTransition"]:
+          for trh in trans_subset:
+            if trh.condition == None:
+              self.runTransition(trh)
+              break
+            thisEval = self.runCompare(trh.condition)
+            if thisEval:
+              self.runTransition(trh)
+              break
+      self.runPinSet(pinSet("TICK","TICK", 1, "ADD"))
       if loud:
         print(str.format("  {state}{pins}",state = self.currentStateName,pins = self.pins))
-
+        print(str.format("  RETURN {output}",
+                         output = self.output
+          ))
+        print()
 
           
     else:
