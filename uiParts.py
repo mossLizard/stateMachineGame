@@ -167,13 +167,13 @@ class timeline():
     self.controls.superframe.grid(row = 0, column = 0, sticky = "nw")
     self.bars = tk.LabelFrame(superframe, relief = tk.SUNKEN, borderwidth = 2)
     self.visualFrame = tk.LabelFrame(superframe, text = "Visualiser", relief = tk.RIDGE, borderwidth = 2)
-    self.visual = tk.Canvas(self.visualFrame, height=90, width=120)
-    self.visual.pack(fill = "both", pady = 3)
+    #self.visual = tk.Canvas(self.visualFrame, height=90, width=120)
+    #self.visual.pack(fill = "both", pady = 3)
     self.bars.grid(row = 0, column = 1)
-    self.visualFrame.grid(row = 0, column = 2, sticky = "e")
+    #self.visualFrame.grid(row = 0, column = 2, sticky = "e")
     superframe.columnconfigure(0, minsize=32)
     superframe.columnconfigure(1, minsize=32)
-    superframe.columnconfigure(2, minsize=32)
+    #superframe.columnconfigure(2, minsize=32)
     #superframe.rowconfigure(0, weight=1, minsize=60)
     #self.scrollbar = tk.Scrollbar(self.superframe)
     #self.scrollbar.pack()
@@ -195,7 +195,7 @@ class timeline():
 class transControls():
   outvars = {}
   buttons = {}
-  def __init__(self, root, machine=None):
+  def __init__(self, root):
     self.root = root
     superframe = tk.Frame(root, relief = tk.RIDGE)
     self.superframe = superframe
@@ -214,10 +214,19 @@ class transControls():
     tk.Label(superframe, text = "/").grid(row=1, column=1)
   def updateStateList(self, stateList):
     self.buttons["origin"]["values"] = stateList
+    if self.buttons["origin"].current() < 0:
+      self.buttons["origin"].current(0)
     self.buttons["destination"]["values"] = stateList
+    if self.buttons["destination"].current() < 0:
+      self.buttons["destination"].current(0)
   def updateIOList(self, inputs, outputs):
-    self.buttons["origin"]["values"] = inputs
-    self.buttons["destination"]["values"] = outputs
+    self.buttons["trigger"]["values"] = inputs
+    if self.buttons["trigger"].current() < 0:
+      self.buttons["trigger"].current(0)
+    self.buttons["output"]["values"] = outputs
+    if self.buttons["output"].current() < 0:
+      self.buttons["output"].current(0)
+      
 
     
 
@@ -242,10 +251,10 @@ class adjuster():
   def packTrans(self):
     for item in self.transShapes:
       item.superframe.pack()
-  def updateTrans(self):
+  def updateTrans(self, stateList = ["A","B","C"], inputs = ["NONE"], outputs = ["NONE"]):
     for item in self.transShapes:
-      #states = self.machine.listStates()
-      item.updateStateList(self.sampleStateList)
+      item.updateStateList(stateList)
+      item.updateIOList(inputs, outputs)
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text="Configure", width=150, relief = tk.SUNKEN, borderwidth = 5)
