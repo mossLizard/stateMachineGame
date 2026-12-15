@@ -23,7 +23,7 @@ if __name__ == "__main__"  :
   root.configure()
   root.geometry('720x540')
   root.minsize(600,400)
-  root.title("PLEease")
+  root.title("Horrid State Machine")
   #monospaceFont = ("Courier", 10, "normal")
 
   o_machine = None

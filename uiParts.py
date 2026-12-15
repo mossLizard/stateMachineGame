@@ -195,18 +195,29 @@ class timeline():
 class transControls():
   outvars = {}
   buttons = {}
-  def __init__(self, root):
+  def __init__(self, root, machine=None):
     self.root = root
     superframe = tk.Frame(root, relief = tk.RIDGE)
     self.superframe = superframe
-    self.outvars["origin"] = tk.StringVar()
-    self.buttons["origin"] = ttk.Combobox(superframe, textvariable = self.outvars["origin"], width = 6)
-    self.buttons["origin"].grid(row=0, column=0)
-    self.arrow = tk.Label(superframe, text = "->")
-    self.arrow.grid(row=0, column=1)
-    self.outvars["destination"] = tk.StringVar()
-    self.buttons["destination"] = ttk.Combobox(superframe, textvariable = self.outvars["origin"], width = 6)
-    self.buttons["destination"].grid(row=0, column=2)
+    # weh. not copying and [asting all that
+    layout = (("origin",     0,0,"state"  ),
+              ("destination",0,2,"state"  ),
+              ("trigger",    1,0,"trigger"),
+              ("output",     1,2,"output" ))
+    for bttn in layout:
+      self.outvars[bttn[0]] = tk.StringVar()
+      self.buttons[bttn[0]] = ttk.Combobox(superframe,
+                                           textvariable = self.outvars[bttn[0]],
+                                           width = 6, state = "readonly")
+      self.buttons[bttn[0]].grid(row=bttn[1], column=bttn[2])
+    tk.Label(superframe, text = "->").grid(row=0, column=1)
+    tk.Label(superframe, text = "/").grid(row=1, column=1)
+  def updateStateList(self, stateList):
+    self.buttons["origin"]["values"] = stateList
+    self.buttons["destination"]["values"] = stateList
+  def updateIOList(self, inputs, outputs):
+    self.buttons["origin"]["values"] = inputs
+    self.buttons["destination"]["values"] = outputs
 
     
 
@@ -226,10 +237,15 @@ class stateControls():
 class adjuster():
   root = None
   transShapes = []
+  sampleStateList = ["A","B","C"]
   #superframe = rk.LabelFrame()
+  def packTrans(self):
+    for item in self.transShapes:
+      item.superframe.pack()
   def updateTrans(self):
-    for i in range(len(self.transShapes)):
-      self.transShapes[i].superframe.pack()
+    for item in self.transShapes:
+      #states = self.machine.listStates()
+      item.updateStateList(self.sampleStateList)
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text="Configure", width=150, relief = tk.SUNKEN, borderwidth = 5)
@@ -241,6 +257,7 @@ class adjuster():
     self.stateViewFrame = tk.LabelFrame(self.superframe, text="Transitions")
     self.stateViewFrame.pack()
     self.transShapes.append(transControls(self.stateViewFrame))
+    self.packTrans()
     self.updateTrans()
     print("Adjuster object initialised!")
 
