@@ -2,8 +2,10 @@
 
 import tkinter as tk
 from tkinter import messagebox # why does this need to be separate.
+from tkinter import simpledialog
 #import tkinter.ttk as ttk
 from util import * # reusing a vec2 thing I made for a previous project
+
 
 from mechParts import *
 from uiParts import *
@@ -45,6 +47,7 @@ def e_updateSelection(event):
   outputList = ["NONE", "MIN", "MAX"]
   for item in selectedTransitions:
     #print("SELC",item)
+    
     thisController = o_adjust.addTransition(item)
     thisController.updateStateList(stateList)
     thisController.updateIOList(triggerList, outputList)
@@ -70,6 +73,11 @@ def e_transitionAdjusted(event, whichBox, what, whom):
   else:
     o_board.updateFromMachine(machine)
 
+def e_askMakeState(event):
+  global root
+  return simpledialog.askstring("New state", "Enter a name for the state",
+                                parent=root)
+
 def e_stepMachine(event):
   MAINSTATE = "TEST"
   o_board.action = "TEST"
@@ -89,7 +97,8 @@ o_board.setupHigherEvents({
   "e_updateSelection": e_updateSelection
   })
 o_adjust.setupHigherEvents({
-  "e_transitionAdjusted": e_transitionAdjusted
+  "e_transitionAdjusted": e_transitionAdjusted,
+  "e_askMakeState": e_askMakeState
   })
 
 def testMachineSetup():

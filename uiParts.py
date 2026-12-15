@@ -390,6 +390,9 @@ class stateControls():
     self.buttons["delete"].grid(row=0, column=0)
     self.buttons["add"].grid(row=0, column=1)
     print("State controls initialised!")
+  def setupHigherEvents(self, higherEvents):
+    self.higherEvents = higherEvents
+    self.buttons["add"].bind("<Button-1>", higherEvents["e_askMakeState"])
   def setInputEnabled(self, enabled):
     for item in self.buttons:
       if enabled:
@@ -435,6 +438,9 @@ class adjuster():
   # collection of events that point back to MAIN
   def setupHigherEvents(self, higherEvents):
     self.higherEvents = higherEvents
+    self.stateControls.setupHigherEvents(higherEvents)
+    #e_transitionAdjusted
+    #e_askMakeState
   def clear(self):
     for item in self.transShapes:
       item.destroy()
