@@ -7,7 +7,7 @@ class machine():
   allStates = {} # ALL states tracked by the machine; indexed by name
   allTransitions = {} # transitions to new states; indexed by origin state name
   mechParameters = {} # maths inputs
-  pins = {"MEM" : 0, "TICK" : 0}# i/o puzzle pins. Always includes MEM.
+  pins = {"MEM" : 0, "TICK" : -1}# i/o puzzle pins. Always includes MEM.
   flags = {}
     # mismatch : Found a mismatch in this test case
     # fellInThePit : Entered a "pit" state that has no exit transitions.
@@ -90,15 +90,19 @@ class machine():
   def delTransition(self, origin, transIndex):
     target = self.allTransitions[origin][transIndex]
     self.allTransitions[origin].remove(target)
-  def moveTransition(self, oldOrigin, transIndex, origin = None, destination = None):
+  def moveTransition(self, target, origin = None, destination = None):
     #print("Moving transition", oldOrigin, "#", transIndex)
-    target = self.allTransitions[oldOrigin][transIndex]
     if type(destination) == str:
       #print(" Assigning DESTINATION", destination)
-      target.destination = destination
+      target.destination = self.allStates[destination]
     elif type(origin) == str:
+      oldOrigin = None
+      for item in self.allTransitions:
+        if target in item:
+          oldOrigin = item
+        print("OO ",item, target)
       #print("  Assigning ORIGN", origin)
-      target.origin = origin
+      target.origin = self.allStates[origin]
       self.allTransitions[origin].append(target)
       self.allTransitions[oldOrigin].remove(target)
   def test_getCurrentState(self):
@@ -106,12 +110,15 @@ class machine():
 
   def reset(self):
     self.currentStateName = self.initialStateName
-    self.pins = {"MEM" : 0, "TICK" : 0}
+    self.pins = {"MEM" : 0, "TICK" : -1}
     
 
   def takeStep(self, trigger, loud = True):
     currentStateName = self.currentStateName
     self.output = "NONE"
+    if self.pins["TICK"] < 0:
+      self.pins["TICK"] = 0
+      return False
     if loud:
       print(str.format("STEP: {state}{pins} * {trigger}",
                        state = currentStateName,

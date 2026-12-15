@@ -52,20 +52,37 @@ def e_updateSelection(event):
 
 #idk I'm tired
 def e_transitionAdjusted(event, whichBox, what, whom):
+  major = False
   if whichBox == "trigger":
     whom.trigger = what
   elif whichBox == "output":
     whom.output = what
+  elif whichBox == "destination":
+    machine.moveTransition(whom, destination = what)
+    major = True
+  elif whichBox == "origin":
+    major = True
+    machine.moveTransition(whom, origin =what)
+  if major:
+    o_board.clear()
+    o_board.loadFromMachine(machine)
+    o_board.updateSelection(o_board.selection, "STATE")
+  else:
+    o_board.updateFromMachine(machine)
 
 def e_stepMachine(event):
   MAINSTATE = "TEST"
+  o_board.action = "TEST"
   o_adjust.setInputEnabled(False)
   machine.takeStep("NONE")
+  o_board.updateCurrent(machine.currentStateName)
   pass
 def e_resetMachine(event):
   MAINSTATE = "EDIT"
+  o_board.action = "SELECT"
   o_adjust.setInputEnabled(True)
   machine.reset()
+  o_board.updateCurrent(None)
   pass
 
 o_board.setupHigherEvents({
@@ -78,7 +95,8 @@ o_adjust.setupHigherEvents({
 def testMachineSetup():
   testStates = ("Zero","One","Two","Three","Four")
   testTrans = (("Zero","One", "PLUS"),("One","Two", "PLUS"),("Two","Three", "PLUS", "MAX"),
-               ("Three","Two", "MINUS"),("Three","One", "MINUS"),("One","Zero", "MINUS", "MIN"))
+               ("Three","Two", "MINUS"),("Three","One", "MINUS"),("One","Zero", "MINUS", "MIN"),
+               ("Four","Four","None"))
   for item in testStates:
     machine.addState(item)
   for item in testTrans:

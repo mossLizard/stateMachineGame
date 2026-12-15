@@ -33,6 +33,8 @@ class board():
     self.canvas.pack()
     states = {}
     transitions = []
+    self.currentState = ""
+    self.lastTrans = None
     #self.e_stateClick = e_stateClick
     #self.e_arrowClick = e_arrowClick
     #self.canvas.
@@ -56,10 +58,12 @@ class board():
     if itemType == "STATE":
       shapes = self.states[item]
       #print(shapes)
-      if highlight:
+      if highlight == "select":
         # shapes should have a list of canvas item IDs
         self.canvas.itemconfigure(shapes[0], outline="red", width = 3) #oval
         #self.canvas.itemconfigure(item[1], fill="red", width = 3) #title label
+      elif highlight == "current":
+        self.canvas.itemconfigure(shapes[0], outline="green", width = 3)
       else:
         self.canvas.itemconfigure(shapes[0], outline="black", width = 1) #oval
       if item in self.transitions:
@@ -67,9 +71,12 @@ class board():
     elif itemType == "TRANS":
       arrows = self.transitions[item]
       for arrow in arrows:
-        if highlight:
+        if highlight == "select":
           self.canvas.itemconfigure(arrow[0], fill="red", width = 8)
           self.canvas.itemconfigure(arrow[2], fill="red")
+        elif highlight == "current":
+          self.canvas.itemconfigure(arrow[0], fill="green", width = 4)
+          self.canvas.itemconfigure(arrow[2], fill="green")  
         else:
           self.canvas.itemconfigure(arrow[0], fill="black", width = 4)
           self.canvas.itemconfigure(arrow[2], fill="black")    
@@ -152,15 +159,26 @@ class board():
   
   def updateSelection(self, newSelection, newSelectionType):
     if self.selection != "":
-      self.setHighlightState(self.selection, self.selectionType, False)
+      self.setHighlightState(self.selection, self.selectionType, "clear")
     self.selection = newSelection
     self.selectionType = newSelectionType
-    self.setHighlightState(self.selection, self.selectionType, True)
+    self.setHighlightState(self.selection, self.selectionType, "select")
     
-        
+  def updateCurrent(self, newCurrent):
+    if self.currentState != "" or newCurrent == None: #lets me manually clear
+      self.setHighlightState(self.currentState, "STATE", "clear")
+      if newCurrent == None:
+        newCurrent = ""
+    self.currentState = newCurrent
+    self.setHighlightState(self.currentState, "STATE", "current")
+
+
+
+
+    
   def loadFromMachine(self, machine):
     states = machine.allStates
-    print(states)
+    #print(states)
     stateCircle = self.circle((300,300),200,len(states))
     circleIndex = 0
     for item in states:
@@ -170,8 +188,20 @@ class board():
     transitions = machine.allTransitions
     for state in transitions:
       for item in transitions[state]:
-        print(state, item)
+        #print(state, item)
         self.addTransition(item)
+  def updateFromMachine(self, machine):
+    for stateName in self.transitions:
+      for i in range(len(self.transitions[stateName])):
+        item = self.transitions[stateName][i]
+        transition = machine.allTransitions[stateName][i]
+        thisText = str.format("{0} -> {1}\n{2}/{3}",
+                          transition.origin.name, transition.destination.name,
+                          transition.trigger, transition.output)
+        #print("BBESR",transition, item, thisText)
+        self.canvas.itemconfigure(item[1], text = thisText)
+        self.canvas.itemconfigure(item[2], text = thisText)
+        
 
 
 class timestrip():
@@ -344,13 +374,13 @@ class stateControls():
   root = None
   buttons = {}
   def __init__(self, root):
-    self.superframe = root
-    self.title = tk.Label(root, text = "STATE NAME")
-    self.title.pack()
-    self.buttons["delete"] = tk.Button(root, text = "Delete")
+    self.root = root
+    self.superframe = tk.Frame(root, relief = tk.RIDGE)
+    self.buttons["delete"] = tk.Button(self.superframe, text = "Delete")
+    self.buttons["add"] = tk.Button(self.superframe, text = "Add")
     # pin set controller goes here
-    for bttn in self.buttons:
-      self.buttons[bttn].pack()
+    self.buttons["delete"].grid(row=0, column=0)
+    self.buttons["add"].grid(row=0, column=1)
     print("State controls initialised!")
   def setInputEnabled(self, enabled):
     for item in self.buttons:
@@ -382,6 +412,7 @@ class adjuster():
     self.modeLabel.pack()
     # TODO: rename stateViewFrame
     self.stateViewFrame = tk.LabelFrame(self.superframe, text="State")
+    self.stateViewFrame.pack()
     self.stateControls = stateControls(self.stateViewFrame)
     self.stateControls.superframe.pack(fill = "x")
     self.stateViewFrame = tk.LabelFrame(self.superframe, text="Transitions")
