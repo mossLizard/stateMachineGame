@@ -4,6 +4,7 @@ import tkinter.font as tkFont
 from util import *
 
 class board():
+  action = "SELECT"
   root = None
   superframe = None
   canvas = None
@@ -30,7 +31,8 @@ class board():
     for i in event:
       print(i)
   def e_stateClick(self, event, stateName):
-    self.updateSelection(stateName, "STATE")
+    if action == "SELECT":
+      self.updateSelection(stateName, "STATE")
     #self.canvas.after(10,self.refresh)
   def setHighlightState(self, item, itemType, highlight):
     if itemType == "STATE":
@@ -193,10 +195,12 @@ class timeline():
     pass
 
 class transControls():
-  outvars = {}
-  buttons = {}
+  IE = True
+  #outvars = {}
+  #buttons = {}
   def __init__(self, root):
     self.root = root
+    self.boxes = {}
     superframe = tk.Frame(root, relief = tk.RIDGE)
     self.superframe = superframe
     # weh. not copying and [asting all that
@@ -204,33 +208,43 @@ class transControls():
               ("destination",0,2,"state"  ),
               ("trigger",    1,0,"trigger"),
               ("output",     1,2,"output" ))
-    for bttn in layout:
-      self.outvars[bttn[0]] = tk.StringVar()
-      self.buttons[bttn[0]] = ttk.Combobox(superframe,
-                                           textvariable = self.outvars[bttn[0]],
+    for box in layout:
+      #self.outvars[bttn[0]] = tk.StringVar()
+      self.boxes[box[0]] = ttk.Combobox(superframe,
                                            width = 6, state = "readonly")
-      self.buttons[bttn[0]].grid(row=bttn[1], column=bttn[2])
+      self.boxes[box[0]].grid(row=box[1], column=box[2])
     tk.Label(superframe, text = "->").grid(row=0, column=1)
     tk.Label(superframe, text = "/").grid(row=1, column=1)
+    self.deleteButton = tk.Button(superframe, text = "X")
+    self.deleteButton.grid(row=0, column=3, columnspan=1)
+  def setInputEnabled(self, enabled):
+    for item in self.boxes:
+      if enabled:
+        self.boxes[item].configure(state = "readonly")
+        self.deleteButton.configure(state = "normal")
+      else:
+        self.boxes[item].configure(state = "disabled")
+        self.deleteButton.configure(state = "disabled")
   def updateStateList(self, stateList):
-    self.buttons["origin"]["values"] = stateList
-    if self.buttons["origin"].current() < 0:
-      self.buttons["origin"].current(0)
-    self.buttons["destination"]["values"] = stateList
-    if self.buttons["destination"].current() < 0:
-      self.buttons["destination"].current(0)
+    self.boxes["origin"]["values"] = stateList
+    if self.boxes["origin"].current() < 0:
+      self.boxes["origin"].current(0)
+    self.boxes["destination"]["values"] = stateList
+    if self.boxes["destination"].current() < 0:
+      self.boxes["destination"].current(0)
   def updateIOList(self, inputs, outputs):
-    self.buttons["trigger"]["values"] = inputs
-    if self.buttons["trigger"].current() < 0:
-      self.buttons["trigger"].current(0)
-    self.buttons["output"]["values"] = outputs
-    if self.buttons["output"].current() < 0:
-      self.buttons["output"].current(0)
+    self.boxes["trigger"]["values"] = inputs
+    if self.boxes["trigger"].current() < 0:
+      self.boxes["trigger"].current(0)
+    self.boxes["output"]["values"] = outputs
+    if self.boxes["output"].current() < 0:
+      self.boxes["output"].current(0)
       
 
     
 
 class stateControls():
+  IE = True
   root = None
   buttons = {}
   def __init__(self, root):
@@ -242,6 +256,12 @@ class stateControls():
     for bttn in self.buttons:
       self.buttons[bttn].pack()
     print("State controls initialised!")
+  def setInputEnabled(self, enabled):
+    for item in self.buttons:
+      if enabled:
+        self.buttons[item].configure(state = "normal")
+      else:
+        self.buttons[item].configure(state = "disabled")
 
 class adjuster():
   root = None
@@ -250,24 +270,40 @@ class adjuster():
   #superframe = rk.LabelFrame()
   def packTrans(self):
     for item in self.transShapes:
-      item.superframe.pack()
+      #print(item)
+      item.superframe.pack(padx = 1, pady=4)
   def updateTrans(self, stateList = ["A","B","C"], inputs = ["NONE"], outputs = ["NONE"]):
-    for item in self.transShapes:
+    for i in range(len(self.transShapes)):
+      item = self.transShapes[i]
       item.updateStateList(stateList)
       item.updateIOList(inputs, outputs)
+      print(i, stateList, item)
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text="Configure", width=150, relief = tk.SUNKEN, borderwidth = 5)
     self.modeLabel = tk.Label(self.superframe, text="Click a state or transition to edit!")
     self.modeLabel.pack()
+    # TODO: rename stateViewFrame
     self.stateViewFrame = tk.LabelFrame(self.superframe, text="State")
     self.stateControls = stateControls(self.stateViewFrame)
     self.stateControls.superframe.pack(fill = "x")
     self.stateViewFrame = tk.LabelFrame(self.superframe, text="Transitions")
-    self.stateViewFrame.pack()
+    self.addButton = tk.Button(self.stateViewFrame, text = "Add Transition")
+    self.addButton.pack()
     self.transShapes.append(transControls(self.stateViewFrame))
+    self.transShapes.append(transControls(self.stateViewFrame))
+    self.transShapes.append(transControls(self.stateViewFrame))
+    self.stateViewFrame.pack()
     self.packTrans()
     self.updateTrans()
     print("Adjuster object initialised!")
+  def setInputEnabled(self, enabled):
+    self.stateControls.setInputEnabled(enabled)
+    for item in self.transShapes:
+      item.setInputEnabled(enabled)
+    if enabled:
+      self.addButton.configure(state = "normal")
+    else:
+      self.addButton.configure(state = "disabled")
 
-  
+

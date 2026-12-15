@@ -7,6 +7,7 @@ from util import * # reusing a vec2 thing I made for a previous project
 
 from mechParts import *
 from uiParts import *
+from machine import machine
 
 def circle(position, radius, resolution):
   outbox = []
@@ -18,7 +19,19 @@ def circle(position, radius, resolution):
       )
   return outbox
 
+
+
+
+def e_stepMachine():
+  MAINSTATE = "RUN"
+  pass
+def e_resetMachine():
+  MAINSTATE = "EDIT"
+  pass
+
+
 if __name__ == "__main__"  :
+  MAINSTATE = "EDIT"
   root = tk.Tk()
   root.configure()
   #root.geometry('720x540')
@@ -27,7 +40,7 @@ if __name__ == "__main__"  :
   root.title("Horrid State Machine")
   #monospaceFont = ("Courier", 10, "normal")
 
-  o_machine = None
+  #machine
   o_board = board(root)
   o_timeline = timeline(root)
   o_adjust = adjuster(root)
@@ -38,6 +51,7 @@ if __name__ == "__main__"  :
   root.columnconfigure(1, weight=0)
   root.rowconfigure(0, weight=1)
   root.rowconfigure(1, weight=0)
+  o_adjust.setInputEnabled(True)
 
   o_timeline.testPop()
   #o_board.drawTestShape()
