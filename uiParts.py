@@ -19,7 +19,7 @@ class board():
   superframe = None
   canvas = None
   states = {} #state name -> shapes "hashes"
-  transitions = [] #index -> shape "hashes"
+  transitions = {} #state name -> index -> shape "hashes"
   selection = ""
   selectionType = ""
   def __init__(self, root):
@@ -39,7 +39,7 @@ class board():
   def clear(self):
     self.canvas.delete('all')
     states = {}
-    transitions = []
+    transitions = {}
   def refresh(self):
     tmpItem = self.canvas.create_rectangle((0,0),(600,600))
     self.canvas.delete(tmpItem)
@@ -60,7 +60,18 @@ class board():
         #self.canvas.itemconfigure(item[1], fill="red", width = 3) #title label
       else:
         self.canvas.itemconfigure(shapes[0], outline="black", width = 1) #oval
-
+      if item in self.transitions:
+        self.setHighlightState(item, "TRANS", highlight)
+    elif itemType == "TRANS":
+      arrows = self.transitions[item]
+      for arrow in arrows:
+        if highlight:
+          self.canvas.itemconfigure(arrow[0], fill="red", width = 8)
+          self.canvas.itemconfigure(arrow[2], fill="red")
+        else:
+          self.canvas.itemconfigure(arrow[0], fill="black", width = 4)
+          self.canvas.itemconfigure(arrow[2], fill="black")    
+      
   # makes a circle of points. Cloning it here for easy use.
   def circle(self, position, radius, resolution):
     outbox = []
@@ -119,20 +130,22 @@ class board():
     thisArrow = self.canvas.create_line(thisLine[0], thisLine[1], thisLine[2],
                                          width = 4, smooth = "bezier", arrow="last")
     #thisBox = self.canvas.create_rectangle(
+    thisText = str.format("{0} -> {1}\n{2}/{3}",
+                          transition.origin.name, transition.destination.name,
+                          transition.trigger, transition.output)
     shadowPosition = addVector(thisLine[1], (1,1))
     thisBGLabel = self.canvas.create_text(shadowPosition, fill = "#EEEEEE",
-                                        text = "X -> Y\nAAAA/BBBB",
+                                        text = thisText,
                                         justify="center")
     thisTopLabel = self.canvas.create_text(thisLine[1],
-                                        text = "X -> Y\nAAAA/BBBB",
+                                        text = thisText,
                                         justify="center")
-    self.transitions.append((thisArrow,thisBGLabel,thisTopLabel,transition))
-  def delTransition(self, transition):
-    # have to check it one by one :(
-    # TODO: better search for this
-    for item in self.transitions:
-      if item[3] == transitions:
-        self.transitions.remove(item)
+    thisTransition = (thisArrow,thisBGLabel,thisTopLabel,transition)
+    if not transition.origin.name in self.transitions:
+      self.transitions[transition.origin.name] = [thisTransition]
+    else:
+      self.transitions[transition.origin.name].append(thisTransition)
+    
     
   
   def updateSelection(self, newSelection, newSelectionType):
@@ -141,6 +154,7 @@ class board():
     self.selection = newSelection
     self.selectionType = newSelectionType
     self.setHighlightState(self.selection, self.selectionType, True)
+    
         
   def loadFromMachine(self, machine):
     states = machine.allStates
