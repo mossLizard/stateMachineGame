@@ -3,6 +3,13 @@ from tkinter import ttk
 import tkinter.font as tkFont
 from util import *
 
+def rotateVector(vector, angle):
+  return (
+    vector[0] * math.cos(angle) + vector[1] * math.sin(angle),
+    vector[0] * math.sin(angle) + vector[1] * math.cos(angle)
+    )
+def addVector(a, b, scalar = 1):
+  return (a[0] + (b[0] * scalar), a[1] + (b[1] * scalar))
 
 
 class board():
@@ -64,6 +71,17 @@ class board():
         )
     return outbox
 
+  
+  def transArrow(self, origin, dest, radius, bend):
+    ofset = addVector(dest, origin, -1)
+    magnitude = math.sqrt( (ofset[0]*ofset[0]) + (ofset[1]*ofset[1]) )
+    direction = (ofset[0]/magnitude, ofset[1]/magnitude)
+    origPosition = (origin[0] + direction[0]*radius, origin[1] + direction[1]*radius)
+    destPosition = (dest[0] - direction[0]*radius, dest[1] - direction[1]*radius)
+    # the hard maths is done... time for Nonsense
+    #visibilityOfset = 
+    return (origPosition, origPosition, destPosition)
+    
 
   # draw the state as a circle at the given coords and bind the given function to its elements
   def addState(self, state, position):
@@ -93,14 +111,9 @@ class board():
     origPosition = transition.origin.position
     destPosition = transition.destination.position
     avgPosition = ((destPosition[0] + origPosition[0])/2, (destPosition[1] + origPosition[1])/2)
-    ofset = (destPosition[0] - origPosition[0], destPosition[1] - origPosition[1])
-    magnitude = math.sqrt( (ofset[0]*ofset[0]) + (ofset[1]*ofset[1]) )
-    direction = (ofset[0]/magnitude, ofset[1]/magnitude)
-    origPosition = (origPosition[0] + direction[0]*stateRadius, origPosition[1] + direction[1]*stateRadius)
-    destPosition = (destPosition[0] - direction[0]*stateRadius, destPosition[1] - direction[1]*stateRadius)
-    thisArrow = self.canvas.create_line(origPosition, destPosition,
-                                         width = 4,
-                                         arrow="last")
+    thisLine = self.transArrow(origPosition, destPosition, stateRadius, stateRadius)
+    thisArrow = self.canvas.create_line(thisLine[0], thisLine[1], thisLine[2],
+                                         width = 4, smooth = "bezier", arrow="last")
     #thisBox = self.canvas.create_rectangle(
     shadowPosition = (avgPosition[0] + 1, avgPosition[1] + 1)
     thisBGLabel = self.canvas.create_text(shadowPosition, fill = "#EEEEEE",
