@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import ttk
 import tkinter.font as tkFont
 from util import *
 
@@ -78,7 +79,7 @@ class board():
     origPosition = (origPosition[0] + direction[0]*stateRadius, origPosition[1] + direction[1]*stateRadius)
     destPosition = (destPosition[0] - direction[0]*stateRadius, destPosition[1] - direction[1]*stateRadius)
     thisArrow = self.canvas.create_line(origPosition, destPosition,
-                                         width = 3,
+                                         width = 4,
                                          arrow="last")
     self.transitions.append((thisArrow))
   def updateSelection(self, newSelection, newSelectionType):
@@ -191,20 +192,56 @@ class timeline():
   def clear(self):
     pass
 
-class adjuster():
-  root = None
-  #superframe = rk.LabelFrame()
+class transControls():
+  outvars = {}
+  buttons = {}
   def __init__(self, root):
     self.root = root
-    self.superframe = tk.LabelFrame(root, text="Configure", width=120, relief = tk.SUNKEN, borderwidth = 5)
-    self.topicFrame = tk.LabelFrame(self.superframe, text="Selection", height=90, width=120, relief = tk.RIDGE, borderwidth = 2)
-    self.topicFrame.grid(row = 0, column = 0)
-    self.topic = tk.Canvas(self.topicFrame, width=120, height=90)
-    self.topic.pack(fill = "x", pady = 3)
+    superframe = tk.Frame(root, relief = tk.RIDGE)
+    self.superframe = superframe
+    self.outvars["origin"] = tk.StringVar()
+    self.buttons["origin"] = ttk.Combobox(superframe, textvariable = self.outvars["origin"], width = 6)
+    self.buttons["origin"].grid(row=0, column=0)
+    self.arrow = tk.Label(superframe, text = "->")
+    self.arrow.grid(row=0, column=1)
+    self.outvars["destination"] = tk.StringVar()
+    self.buttons["destination"] = ttk.Combobox(superframe, textvariable = self.outvars["origin"], width = 6)
+    self.buttons["destination"].grid(row=0, column=2)
+
+    
+
+class stateControls():
+  root = None
+  buttons = {}
+  def __init__(self, root):
+    self.superframe = root
+    self.title = tk.Label(root, text = "STATE NAME")
+    self.title.pack()
+    self.buttons["delete"] = tk.Button(root, text = "Delete")
+    # pin set controller goes here
+    for bttn in self.buttons:
+      self.buttons[bttn].pack()
+    print("State controls initialised!")
+
+class adjuster():
+  root = None
+  transShapes = []
+  #superframe = rk.LabelFrame()
+  def updateTrans(self):
+    for i in range(len(self.transShapes)):
+      self.transShapes[i].superframe.pack()
+  def __init__(self, root):
+    self.root = root
+    self.superframe = tk.LabelFrame(root, text="Configure", width=150, relief = tk.SUNKEN, borderwidth = 5)
     self.modeLabel = tk.Label(self.superframe, text="Click a state or transition to edit!")
-    self.modeLabel.grid(row = 1, column = 0)
-    #self.superframe.rowconfigure(0, weight=2, minsize=50)
-    #self.superframe.rowconfigure(1, weight=1, minsize=15)
+    self.modeLabel.pack()
+    self.stateViewFrame = tk.LabelFrame(self.superframe, text="State")
+    self.stateControls = stateControls(self.stateViewFrame)
+    self.stateControls.superframe.pack(fill = "x")
+    self.stateViewFrame = tk.LabelFrame(self.superframe, text="Transitions")
+    self.stateViewFrame.pack()
+    self.transShapes.append(transControls(self.stateViewFrame))
+    self.updateTrans()
     print("Adjuster object initialised!")
 
   
