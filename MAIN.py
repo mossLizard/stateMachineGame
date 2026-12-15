@@ -8,6 +8,15 @@ from util import * # reusing a vec2 thing I made for a previous project
 from mechParts import *
 from uiParts import *
 
+def circle(position, radius, resolution):
+  outbox = []
+  for i in range(resolution):
+    fac = (i / resolution) * math.pi * 2
+    outbox.append(
+        (position[0] + radius * math.cos(fac),
+         position[1] + radius * math.sin(fac))
+      )
+  return outbox
 
 if __name__ == "__main__"  :
   root = tk.Tk()
@@ -30,7 +39,15 @@ if __name__ == "__main__"  :
   root.rowconfigure(1, weight=0)
 
   o_timeline.testPop()
-  o_board.drawStateCircle(mechState("TEST"),vec2(60,60))
+  #o_board.drawTestShape()
+  
+  #o_board.drawStateCircle(mechState("TEST"),(60,60))
+  sampleStateNames = ["A","B","C","D","E"]
+  sampleStatePosts = circle((200,200),100,len(sampleStateNames))
+  for i in range(len(sampleStateNames)):
+    o_board.drawStateCircle(mechState(sampleStateNames[i]),sampleStatePosts[i])
+    
+  print(o_board.shapes)
   o_board.clear()
   
   #print(testMssg)

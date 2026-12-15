@@ -1,21 +1,52 @@
 import tkinter as tk
 import tkinter.font as tkFont
 from util import *
-import stampUtil
 
 class board():
   root = None
   superframe = None
   canvas = None
+  shapes = {} #shape hash -> transition or state name
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text = "Board", relief = tk.SUNKEN, borderwidth = 5)
     self.canvas = tk.Canvas(self.superframe, width=400, height=400)
     self.canvas.pack()
+    #self.e_stateClick = e_stateClick
+    #self.e_arrowClick = e_arrowClick
+    #self.canvas.
     print("Board object initialised!")
-  def testShape(self):
-    # draw SOMETHING, aNYTHING!!!!
-
+  def e_stateClick(self, event):
+    print(event)
+    print(event.widget, self.shapes[event.num])
+  def clear(self):
+    pass
+  # draw SOMETHING, aNYTHING!!!!
+  def drawTestShape(self):
+    canvas = self.canvas
+    canvas.create_rectangle((100, 100), (200, 200), fill='green')
+  # draw the state as a circle at the given coords and bind the given function to its elements
+  def drawStateCircle(self, state, position):
+    #print("Drawing", state, "at", position) # I love you __str__
+    ovalSize = (60, 40)
+    ovalBounds = (
+      (position[0] - ovalSize[0],position[1] - ovalSize[1]),
+      (position[0] + ovalSize[0],position[1] + ovalSize[1]) )
+    thisOval = self.canvas.create_oval(ovalBounds[0],ovalBounds[1],
+                                       fill="red",
+                                       tags = "")
+    self.shapes[thisOval] = state.name
+    self.canvas.tag_bind(thisOval, '<Button-1>', self.e_stateClick)
+    
+    thisLabel = self.canvas.create_text(position,
+                                        text=state.name,
+                                        justify="center",
+                                        fill = "yellow"
+                                        )
+    self.canvas.tag_bind(thisLabel, '<Button-1>', self.e_stateClick)
+    self.shapes[thisLabel] = state.name
+  def redraw(self, selected):
+    pass
 
 
 
