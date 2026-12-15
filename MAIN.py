@@ -82,6 +82,16 @@ def e_askDeleteState(event):
     o_board.clear()
     o_board.loadFromMachine(machine)
     o_board.updateSelection(o_board.selection, "STATE")
+
+def e_askDeleteTransition(event, transition):
+  global root
+  #result = messagebox.askyesno("Delete transition", "Delete currently selected state which I could probably go get the name of but?")
+  #if result:
+  if True:
+    machine.delTransition(transition)
+    o_board.clear()
+    o_board.loadFromMachine(machine)
+    o_board.updateSelection(o_board.selection, "STATE")
     
 def e_askMakeState(event):
   global root
@@ -114,7 +124,8 @@ o_board.setupHigherEvents({
 o_adjust.setupHigherEvents({
   "e_transitionAdjusted" : e_transitionAdjusted,
   "e_askMakeState" : e_askMakeState,
-  "e_askDeleteState" : e_askDeleteState
+  "e_askDeleteState" : e_askDeleteState,
+  "e_askDeleteTransition" : e_askDeleteTransition
   })
 
 def testMachineSetup():

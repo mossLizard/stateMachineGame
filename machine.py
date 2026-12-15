@@ -89,8 +89,8 @@ class machine():
     self.allTransitions.pop(stateName)
     #self.allTransitions[origin].remove(target)
   def delTransition(self, transition):
-    target = self.allTransitions[origin][transIndex]
-    self.allTransitions[origin].remove(target)
+    if transition in self.allTransitions[transition.origin.name]:
+      self.allTransitions[transition.origin.name].remove(transition)
   def moveTransition(self, target, origin = None, destination = None):
     #print("Moving transition", oldOrigin, "#", transIndex)
     if type(destination) == str:
@@ -101,13 +101,10 @@ class machine():
       for item in self.allTransitions:
         if target in self.allTransitions[item]:
           oldOrigin = item
-        print("OO ",item, target)
-      #print("  Assigning ORIGN", origin)
+        #print("OO ",item, target)
       target.origin = self.allStates[origin]
       self.allTransitions[origin].append(target)
       self.allTransitions[oldOrigin].remove(target)
-  def test_getCurrentState(self):
-    print(currentState)
 
   def reset(self):
     self.currentStateName = self.initialStateName

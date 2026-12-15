@@ -342,6 +342,10 @@ class transControls():
     tk.Label(superframe, text = "/").grid(row=1, column=1)
     self.deleteButton = tk.Button(superframe, text = "X")
     self.deleteButton.grid(row=0, column=3, columnspan=1)
+    def handlerDel(event, transition = self.boundTrans):
+      self.higherEvents["e_askDeleteTransition"](event, self.boundTrans)
+      self.destroy()
+    self.deleteButton.bind("<Button-1>", handlerDel)
     
   def setupHigherEvents(self, higherEvents):
     self.higherEvents = higherEvents
