@@ -40,7 +40,9 @@ def e_updateSelection(event):
   # ignoring selectionType because I only have states
   selectedTransitions = machine.allTransitions[newSelection]
   print("SELECTED", selectedTransitions)
-  pass
+  for item in selectedTransitions:
+    print("SELC",item)
+    o_adjust.addTransition(item)
   
 def e_stepMachine(event):
   MAINSTATE = "TEST"

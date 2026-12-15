@@ -389,11 +389,14 @@ class adjuster():
   def clear(self):
     for item in self.transShapes:
       item.destroy()
-      self.transShapes.remove(item)
+      print("REMOVED",item.boundTrans)
+    self.transShapes = []
+    print("STS",self.transShapes)
   def addTransition(self, transition):
     thisController = transControls(self.stateViewFrame, transition)
     self.transShapes.append(thisController)
     self.packTrans(thisController)
+    print("STS",self.transShapes)
   #def clearTransitions()
   def setInputEnabled(self, enabled):
     self.stateControls.setInputEnabled(enabled)
