@@ -445,6 +445,7 @@ class adjuster():
   def setupHigherEvents(self, higherEvents):
     self.higherEvents = higherEvents
     self.stateControls.setupHigherEvents(higherEvents)
+    self.addButton.bind("<Button-1>", self.higherEvents["e_askMakeTransition"])
     #e_transitionAdjusted
     #e_askMakeState
   def clear(self):

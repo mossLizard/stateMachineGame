@@ -93,6 +93,13 @@ def e_askDeleteTransition(event, transition):
     o_board.loadFromMachine(machine)
     o_board.updateSelection(o_board.selection, "STATE")
     
+def e_askMakeTransition(event): # AKA going to get your new ID
+    machine.addTransition(o_board.selection, o_board.selection, "NONE", "NONE")
+    e_updateSelection(event)
+    #o_board.clear()
+    #o_board.loadFromMachine(machine)
+    #o_board.updateSelection(o_board.selection, "STATE")
+
 def e_askMakeState(event):
   global root
   result = simpledialog.askstring("New state", "Enter a name for the state",
@@ -125,7 +132,8 @@ o_adjust.setupHigherEvents({
   "e_transitionAdjusted" : e_transitionAdjusted,
   "e_askMakeState" : e_askMakeState,
   "e_askDeleteState" : e_askDeleteState,
-  "e_askDeleteTransition" : e_askDeleteTransition
+  "e_askDeleteTransition" : e_askDeleteTransition,
+  "e_askMakeTransition" : e_askMakeTransition
   })
 
 def testMachineSetup():
