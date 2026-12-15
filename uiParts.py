@@ -7,7 +7,7 @@ class board():
   superframe = None
   canvas = None
   states = {} #state name -> shapes "hashes"
-  transitions = {} #origin .. machine trans index -> shape "hashes"
+  transitions = [] #index -> shape "hashes"
   selection = ""
   selectionType = ""
   def __init__(self, root):
@@ -69,7 +69,18 @@ class board():
     self.canvas.tag_bind(thisLabel, '<Button-1>', handler)
     self.states[state.name] = [thisOval, thisLabel]
   def addTransition(self, transition):
-    pass
+    stateRadius = 42
+    origPosition = transition.origin.position
+    destPosition = transition.destination.position
+    ofset = (destPosition[0] - origPosition[0], destPosition[1] - origPosition[1])
+    magnitude = math.sqrt( (ofset[0]*ofset[0]) + (ofset[1]*ofset[1]) )
+    direction = (ofset[0]/magnitude, ofset[1]/magnitude)
+    origPosition = (origPosition[0] + direction[0]*stateRadius, origPosition[1] + direction[1]*stateRadius)
+    destPosition = (destPosition[0] - direction[0]*stateRadius, destPosition[1] - direction[1]*stateRadius)
+    thisArrow = self.canvas.create_line(origPosition, destPosition,
+                                         width = 3,
+                                         arrow="last")
+    self.transitions.append((thisArrow))
   def updateSelection(self, newSelection, newSelectionType):
     if self.selection != "":
       self.setHighlightState(self.selection, self.selectionType, False)

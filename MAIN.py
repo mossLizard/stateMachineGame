@@ -42,10 +42,18 @@ if __name__ == "__main__"  :
   #o_board.drawTestShape()
   
   #o_board.drawStateCircle(mechState("TEST"),(60,60))
-  sampleStateNames = ["A","B","C","D","E"]
+  sampleStates = []
+  sampleTrans = []
+  sampleStateNames = ["A","B","C"]
   sampleStatePosts = circle((200,200),130,len(sampleStateNames))
   for i in range(len(sampleStateNames)):
-    o_board.addState(mechState(sampleStateNames[i]),sampleStatePosts[i])
+    sampleStates.append(mechState(sampleStateNames[i]))
+    o_board.addState(sampleStates[i],sampleStatePosts[i])
+  for i in range(len(sampleStates)):
+    sampleTrans.append(mechTrans(sampleStates[i],sampleStates[(i-1)%len(sampleStateNames)]))
+    o_board.addTransition(sampleTrans[i])
+  
+
   #o_board.clear()
   
   #print(testMssg)
