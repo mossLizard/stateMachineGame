@@ -9,16 +9,22 @@ class board():
   shapes = {} #shape hash -> transition or state name
   def __init__(self, root):
     self.root = root
-    self.superframe = tk.LabelFrame(root, text = "Board", relief = tk.SUNKEN, borderwidth = 5)
-    self.canvas = tk.Canvas(self.superframe, width=400, height=400)
+    self.superframe = tk.LabelFrame(root, text = "Board",
+                                    relief = tk.SUNKEN, borderwidth = 5)
+    self.canvas = tk.Canvas(self.superframe,
+                            width=400, height=400,
+                            relief = tk.SUNKEN)
     self.canvas.pack()
     #self.e_stateClick = e_stateClick
     #self.e_arrowClick = e_arrowClick
     #self.canvas.
     print("Board object initialised!")
-  def e_stateClick(self, event):
+  def e_debugEvent(self, event):
+    for i in event:
+      print(i)
+  def e_stateClick(self, event, stateName):
     print(event)
-    print(event.widget, self.shapes[event.num])
+    print(stateName)
   def clear(self):
     pass
   # draw SOMETHING, aNYTHING!!!!
@@ -36,14 +42,17 @@ class board():
                                        fill="red",
                                        tags = "")
     self.shapes[thisOval] = state.name
-    self.canvas.tag_bind(thisOval, '<Button-1>', self.e_stateClick)
+    def handler(event, stateName = state.name): # create a handler to pass the state name on to the event
+      return self.e_stateClick(event, stateName)
+    self.canvas.tag_bind(thisOval, '<Button-1>', handler)
+    # thank you New Mexico Tech's tkdocs!
     
     thisLabel = self.canvas.create_text(position,
                                         text=state.name,
                                         justify="center",
                                         fill = "yellow"
                                         )
-    self.canvas.tag_bind(thisLabel, '<Button-1>', self.e_stateClick)
+    self.canvas.tag_bind(thisLabel, '<Button-1>', handler)
     self.shapes[thisLabel] = state.name
   def redraw(self, selected):
     pass
