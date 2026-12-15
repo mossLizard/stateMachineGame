@@ -66,6 +66,8 @@ class mechTrans():
   isLocked = False
   condition = None
   pin = None
+  startPos = (0,0)
+  endPos = (0,0)
   def __init__(self, origin, destination, trigger="NONE", output = "NONE"):
     if(origin == None or destination == None):
       raise Exception("Did not supply destination or origin for transition!")
@@ -93,6 +95,7 @@ class mechState():
   isLocked = False
   isAccepting = False
   paraSet = {}
+  position = (0,0)
   def __init__(self, name):
     print("Creating new machine state", name)
     self.name = name

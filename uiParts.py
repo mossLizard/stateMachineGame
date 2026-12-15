@@ -45,13 +45,10 @@ class board():
 
 
         
-  # draw SOMETHING, aNYTHING!!!!
-  def drawTestShape(self):
-    canvas = self.canvas
-    canvas.create_rectangle((100, 100), (200, 200), fill='green')
   # draw the state as a circle at the given coords and bind the given function to its elements
-  def drawStateCircle(self, state, position):
+  def addState(self, state, position):
     #print("Drawing", state, "at", position) # I love you __str__
+    state.position = position
     ovalSize = (40, 40)
     ovalBounds = (
       (position[0] - ovalSize[0],position[1] - ovalSize[1]),
@@ -71,13 +68,13 @@ class board():
                                         )
     self.canvas.tag_bind(thisLabel, '<Button-1>', handler)
     self.states[state.name] = [thisOval, thisLabel]
+  def addTransition(self, transition):
+    pass
   def updateSelection(self, newSelection, newSelectionType):
     if self.selection != "":
-      print("Clearing halo from", self.selection)
       self.setHighlightState(self.selection, self.selectionType, False)
     self.selection = newSelection
     self.selectionType = newSelectionType
-    print("Adding halo to", self.selection)
     self.setHighlightState(self.selection, self.selectionType, True)
         
 
@@ -101,7 +98,7 @@ class timestrip():
   def makeSegment(self, thisInput):
     isBlankSegment = (thisInput == "None" or thisInput == None)
     if isBlankSegment:
-      return(tk.Label(self.root, relief = tk.RIDGE, borderwidth = 1, text = "☉"))
+      return(tk.Label(self.root, relief = tk.RIDGE, borderwidth = 1, text = ""))
     else:
       return(tk.Label(self.root, relief = tk.RAISED, borderwidth = 1, text = thisInput))
   def clear(self):
