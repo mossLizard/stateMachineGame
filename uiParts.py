@@ -75,6 +75,7 @@ class board():
     stateRadius = 42
     origPosition = transition.origin.position
     destPosition = transition.destination.position
+    avgPosition = ((destPosition[0] + origPosition[0])/2, (destPosition[1] + origPosition[1])/2)
     ofset = (destPosition[0] - origPosition[0], destPosition[1] - origPosition[1])
     magnitude = math.sqrt( (ofset[0]*ofset[0]) + (ofset[1]*ofset[1]) )
     direction = (ofset[0]/magnitude, ofset[1]/magnitude)
@@ -83,7 +84,15 @@ class board():
     thisArrow = self.canvas.create_line(origPosition, destPosition,
                                          width = 4,
                                          arrow="last")
-    self.transitions.append((thisArrow))
+    #thisBox = self.canvas.create_rectangle(
+    shadowPosition = (avgPosition[0] + 1, avgPosition[1] + 1)
+    thisBGLabel = self.canvas.create_text(shadowPosition, fill = "#EEEEEE",
+                                        text = "X -> Y\nAAAA/BBBB",
+                                        justify="center")
+    thisTopLabel = self.canvas.create_text(avgPosition,
+                                        text = "X -> Y\nAAAA/BBBB",
+                                        justify="center")
+    self.transitions.append((thisArrow,thisBGLabel,thisTopLabel))
   def updateSelection(self, newSelection, newSelectionType):
     if self.selection != "":
       self.setHighlightState(self.selection, self.selectionType, False)
