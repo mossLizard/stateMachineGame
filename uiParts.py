@@ -109,7 +109,15 @@ class board():
     thisTopLabel = self.canvas.create_text(avgPosition,
                                         text = "X -> Y\nAAAA/BBBB",
                                         justify="center")
-    self.transitions.append((thisArrow,thisBGLabel,thisTopLabel))
+    self.transitions.append((thisArrow,thisBGLabel,thisTopLabel,transition))
+  def delTransition(self, transition):
+    # have to check it one by one :(
+    # TODO: better search for this
+    for item in self.transitions:
+      if item[3] == transitions:
+        self.transitions.remove(item)
+    
+  
   def updateSelection(self, newSelection, newSelectionType):
     if self.selection != "":
       self.setHighlightState(self.selection, self.selectionType, False)
@@ -131,7 +139,6 @@ class board():
       for item in transitions[state]:
         print(state, item)
         self.addTransition(item)
-
 
 
 class timestrip():
