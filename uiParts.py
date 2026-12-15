@@ -295,8 +295,8 @@ class transControls():
       def handler(event, whichBox = box[0]):
         print(self.boxes[whichBox], whichBox, self.boxes[whichBox].current())
         selcIndex = self.boxes[whichBox].current()
-        selcItem = self.boxes[whichBox].values[selcIndex]
-        self.higherEvents["e_transitionAdjusted"(event, whichBox, selcItem, self.boundTrans)
+        selcItem = self.boxes[whichBox]["values"][selcIndex]
+        self.higherEvents["e_transitionAdjusted"](event, whichBox, selcItem, self.boundTrans)
         #whichBox, self.boxes[whichBox].current()
       self.boxes[box[0]].bind("<<ComboboxSelected>>",handler)
     tk.Label(superframe, text = "->").grid(row=0, column=1)
@@ -375,7 +375,7 @@ class adjuster():
       item.updateStateList(stateList)
       item.updateIOList(inputs, outputs)
       #print(i, stateList, item)
-  def __init__(self, root, higherEvents):
+  def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text="Configure", width=150, relief = tk.SUNKEN, borderwidth = 5)
     self.modeLabel = tk.Label(self.superframe, text="Click a state or transition to edit!")
@@ -406,6 +406,7 @@ class adjuster():
     thisController = transControls(self.stateViewFrame, transition)
     self.transShapes.append(thisController)
     self.packTrans(thisController)
+    thisController.setupHigherEvents(self.higherEvents)
     return thisController
     #print("STS",self.transShapes)
   #def clearTransitions()

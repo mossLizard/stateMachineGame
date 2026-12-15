@@ -53,7 +53,9 @@ def e_updateSelection(event):
 #idk I'm tired
 def e_transitionAdjusted(event, whichBox, what, whom):
   if whichBox == "trigger":
-    
+    whom.trigger = what
+  elif whichBox == "output":
+    whom.output = what
 
 def e_stepMachine(event):
   MAINSTATE = "TEST"
@@ -68,6 +70,9 @@ def e_resetMachine(event):
 
 o_board.setupHigherEvents({
   "e_updateSelection": e_updateSelection
+  })
+o_adjust.setupHigherEvents({
+  "e_transitionAdjusted": e_transitionAdjusted
   })
 
 def testMachineSetup():
