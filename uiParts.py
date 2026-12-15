@@ -6,7 +6,10 @@ class board():
   root = None
   superframe = None
   canvas = None
-  shapes = {} #shape hash -> transition or state name
+  states = {} #state name -> shapes "hashes"
+  transitions = {} #origin .. machine trans index -> shape "hashes"
+  selection = ""
+  selectionType = ""
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text = "Board",
@@ -19,14 +22,29 @@ class board():
     #self.e_arrowClick = e_arrowClick
     #self.canvas.
     print("Board object initialised!")
+  def refresh(self):
+    tmpItem = self.canvas.create_line((0,0),(400,400))
+    self.canvas.delete(tmpItem)
   def e_debugEvent(self, event):
     for i in event:
       print(i)
   def e_stateClick(self, event, stateName):
-    print(event)
-    print(stateName)
-  def clear(self):
-    pass
+    self.updateSelection(stateName, "STATE")
+    #self.canvas.after(10,self.refresh)
+  def setHighlightState(self, item, itemType, highlight):
+    if itemType == "STATE":
+      shapes = self.states[item]
+      #print(shapes)
+      if highlight:
+        # shapes should have a list of canvas item IDs
+        self.canvas.itemconfigure(shapes[0], outline="red", width = 3) #oval
+        #self.canvas.itemconfigure(item[1], fill="red", width = 3) #title label
+      else:
+        self.canvas.itemconfigure(shapes[0], outline="black", width = 1) #oval
+
+
+
+        
   # draw SOMETHING, aNYTHING!!!!
   def drawTestShape(self):
     canvas = self.canvas
@@ -34,14 +52,13 @@ class board():
   # draw the state as a circle at the given coords and bind the given function to its elements
   def drawStateCircle(self, state, position):
     #print("Drawing", state, "at", position) # I love you __str__
-    ovalSize = (60, 40)
+    ovalSize = (40, 40)
     ovalBounds = (
       (position[0] - ovalSize[0],position[1] - ovalSize[1]),
       (position[0] + ovalSize[0],position[1] + ovalSize[1]) )
     thisOval = self.canvas.create_oval(ovalBounds[0],ovalBounds[1],
-                                       fill="red",
+                                       fill="#EEEEEE",
                                        tags = "")
-    self.shapes[thisOval] = state.name
     def handler(event, stateName = state.name): # create a handler to pass the state name on to the event
       return self.e_stateClick(event, stateName)
     self.canvas.tag_bind(thisOval, '<Button-1>', handler)
@@ -50,12 +67,19 @@ class board():
     thisLabel = self.canvas.create_text(position,
                                         text=state.name,
                                         justify="center",
-                                        fill = "yellow"
+                                        fill = "#000000"
                                         )
     self.canvas.tag_bind(thisLabel, '<Button-1>', handler)
-    self.shapes[thisLabel] = state.name
-  def redraw(self, selected):
-    pass
+    self.states[state.name] = [thisOval, thisLabel]
+  def updateSelection(self, newSelection, newSelectionType):
+    if self.selection != "":
+      print("Clearing halo from", self.selection)
+      self.setHighlightState(self.selection, self.selectionType, False)
+    self.selection = newSelection
+    self.selectionType = newSelectionType
+    print("Adding halo to", self.selection)
+    self.setHighlightState(self.selection, self.selectionType, True)
+        
 
 
 
