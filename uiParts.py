@@ -6,11 +6,12 @@ from util import *
 def rotateVector(vector, angle):
   return (
     vector[0] * math.cos(angle) + vector[1] * math.sin(angle),
-    vector[0] * math.sin(angle) + vector[1] * math.cos(angle)
+    -vector[0] * math.sin(angle) + vector[1] * math.cos(angle)
     )
-def addVector(a, b, scalar = 1):
-  return (a[0] + (b[0] * scalar), a[1] + (b[1] * scalar))
-
+def addVector(a, b, mul = 1):
+  return (a[0] + (b[0] * mul), a[1] + (b[1] * mul))
+def scaleVector(a, scalar):
+  return (a[0] * scalar, a[1] * scalar)
 
 class board():
   action = "SELECT"
@@ -26,7 +27,7 @@ class board():
     self.superframe = tk.LabelFrame(root, text = "Board",
                                     relief = tk.SUNKEN, borderwidth = 5)
     self.canvas = tk.Canvas(self.superframe,
-                            width=400, height=400,
+                            width=600, height=600,
                             relief = tk.SUNKEN)
     self.canvas.pack()
     states = {}
@@ -35,18 +36,18 @@ class board():
     #self.e_arrowClick = e_arrowClick
     #self.canvas.
     print("Board object initialised!")
-  def reset(self):
+  def clear(self):
     self.canvas.delete('all')
     states = {}
     transitions = []
   def refresh(self):
-    tmpItem = self.canvas.create_line((0,0),(400,400))
+    tmpItem = self.canvas.create_rectangle((0,0),(600,600))
     self.canvas.delete(tmpItem)
   def e_debugEvent(self, event):
     for i in event:
       print(i)
   def e_stateClick(self, event, stateName):
-    if action == "SELECT":
+    if self.action == "SELECT":
       self.updateSelection(stateName, "STATE")
     #self.canvas.after(10,self.refresh)
   def setHighlightState(self, item, itemType, highlight):
@@ -74,20 +75,24 @@ class board():
   
   def transArrow(self, origin, dest, radius, bend):
     ofset = addVector(dest, origin, -1)
-    magnitude = math.sqrt( (ofset[0]*ofset[0]) + (ofset[1]*ofset[1]) )
+    avgPosition = ((dest[0] + origin[0])/2, (dest[1] + origin[1])/2)
+    magnitude = math.sqrt((ofset[0]*ofset[0]) + (ofset[1]*ofset[1]))
     direction = (ofset[0]/magnitude, ofset[1]/magnitude)
-    origPosition = (origin[0] + direction[0]*radius, origin[1] + direction[1]*radius)
-    destPosition = (dest[0] - direction[0]*radius, dest[1] - direction[1]*radius)
+    origPosition = addVector(origin, direction, radius)
+    destPosition = addVector(dest, direction, -1 * radius)
     # the hard maths is done... time for Nonsense
-    #visibilityOfset = 
-    return (origPosition, origPosition, destPosition)
+    visibilityOfset = scaleVector(rotateVector(direction, math.pi/2),bend)
+    origPosition = addVector(origPosition, visibilityOfset)
+    destPosition = addVector(destPosition, visibilityOfset)
+    midPosition = addVector(avgPosition, visibilityOfset, 2)
+    return (origPosition, midPosition, destPosition)
     
 
   # draw the state as a circle at the given coords and bind the given function to its elements
   def addState(self, state, position):
     #print("Drawing", state, "at", position) # I love you __str__
     state.position = position
-    ovalSize = (40, 40)
+    ovalSize = (50, 50)
     ovalBounds = (
       (position[0] - ovalSize[0],position[1] - ovalSize[1]),
       (position[0] + ovalSize[0],position[1] + ovalSize[1]) )
@@ -110,16 +115,15 @@ class board():
     stateRadius = 42
     origPosition = transition.origin.position
     destPosition = transition.destination.position
-    avgPosition = ((destPosition[0] + origPosition[0])/2, (destPosition[1] + origPosition[1])/2)
-    thisLine = self.transArrow(origPosition, destPosition, stateRadius, stateRadius)
+    thisLine = self.transArrow(origPosition, destPosition, stateRadius, 30)
     thisArrow = self.canvas.create_line(thisLine[0], thisLine[1], thisLine[2],
                                          width = 4, smooth = "bezier", arrow="last")
     #thisBox = self.canvas.create_rectangle(
-    shadowPosition = (avgPosition[0] + 1, avgPosition[1] + 1)
+    shadowPosition = addVector(thisLine[1], (1,1))
     thisBGLabel = self.canvas.create_text(shadowPosition, fill = "#EEEEEE",
                                         text = "X -> Y\nAAAA/BBBB",
                                         justify="center")
-    thisTopLabel = self.canvas.create_text(avgPosition,
+    thisTopLabel = self.canvas.create_text(thisLine[1],
                                         text = "X -> Y\nAAAA/BBBB",
                                         justify="center")
     self.transitions.append((thisArrow,thisBGLabel,thisTopLabel,transition))
@@ -141,7 +145,7 @@ class board():
   def loadFromMachine(self, machine):
     states = machine.allStates
     print(states)
-    stateCircle = self.circle((200,200),110,len(states))
+    stateCircle = self.circle((300,300),200,len(states))
     circleIndex = 0
     for item in states:
       self.addState(states[item],stateCircle[circleIndex])
@@ -160,7 +164,7 @@ class timestrip():
   timelineFont = None
   def __init__(self, root, row):
     self.root = root
-    superframe = tk.Frame(root, height=30, width = 500)
+    superframe = tk.Frame(root, height=30, width = 700)
     self.superframe = superframe
     #self.testLabel = tk.Label(superframe, text = "test")
     #self.testLabel.pack()

@@ -47,8 +47,8 @@ if __name__ == "__main__"  :
   root = tk.Tk()
   root.configure()
   #root.geometry('720x540')
-  root.geometry('612x521')
-  root.minsize(612,521)
+  root.geometry('812x721')
+  root.minsize(812,721)
   root.title("Horrid State Machine")
   #monospaceFont = ("Courier", 10, "normal")
 
@@ -59,10 +59,10 @@ if __name__ == "__main__"  :
   o_board.superframe.grid(row = 0, column = 0, columnspan = 1, sticky = "nw", padx = 3, pady = 3)
   o_adjust.superframe.grid(row = 0, column = 1, sticky = "ne", padx = 3, pady = 3)
   o_timeline.superframe.grid(row = 1, column = 0, columnspan = 4, sticky = "sw", padx = 3, pady = 3)
-  root.columnconfigure(0, weight=1)
-  root.columnconfigure(1, weight=0)
-  root.rowconfigure(0, weight=1)
-  root.rowconfigure(1, weight=0)
+  #root.columnconfigure(0, weight=1)
+  #root.columnconfigure(1, weight=0)
+  #root.rowconfigure(0, weight=1)
+  #root.rowconfigure(1, weight=0)
   o_adjust.setInputEnabled(True)
 
   o_timeline.testPop()
@@ -71,6 +71,7 @@ if __name__ == "__main__"  :
   #o_board.drawStateCircle(mechState("TEST"),(60,60))
   testMachineSetup()
   o_board.loadFromMachine(machine)
+  #o_board.clear()
   
 
   #o_board.clear()
