@@ -88,7 +88,7 @@ class machine():
     self.allStates.pop(stateName)
     self.allTransitions.pop(stateName)
     #self.allTransitions[origin].remove(target)
-  def delTransition(self, origin, transIndex):
+  def delTransition(self, transition):
     target = self.allTransitions[origin][transIndex]
     self.allTransitions[origin].remove(target)
   def moveTransition(self, target, origin = None, destination = None):
