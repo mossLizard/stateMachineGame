@@ -22,7 +22,7 @@ class board():
   transitions = {} #state name -> index -> shape "hashes"
   selection = ""
   selectionType = ""
-  events = {}
+  higherEvents = {}
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text = "Board",
@@ -37,8 +37,9 @@ class board():
     #self.e_arrowClick = e_arrowClick
     #self.canvas.
     print("Board object initialised!")
-  def setupHigherEvents(self, events):
-    self.events = events
+  # collection of events that point back to MAIN
+  def setupHigherEvents(self, higherEvents):
+    self.higherEvents = higherEvents
   def clear(self):
     self.canvas.delete('all')
     states = {}
@@ -46,13 +47,10 @@ class board():
   def refresh(self):
     tmpItem = self.canvas.create_rectangle((0,0),(600,600))
     self.canvas.delete(tmpItem)
-  def e_debugEvent(self, event):
-    for i in event:
-      print(i)
   def e_stateClick(self, event, stateName):
     if self.action == "SELECT":
       self.updateSelection(stateName, "STATE")
-      self.events["e_updateSelection"](event)
+      self.higherEvents["e_updateSelection"](event)
     #self.canvas.after(10,self.refresh)
   def setHighlightState(self, item, itemType, highlight):
     if itemType == "STATE":
@@ -295,15 +293,19 @@ class transControls():
                                            width = 6, state = "readonly")
       self.boxes[box[0]].grid(row=box[1], column=box[2])
       def handler(event, whichBox = box[0]):
-        #print(self.boxes[whichBox])
-        #print(self.boxes[whichBox].current())
-        return whichBox, self.boxes[whichBox].current()
+        print(self.boxes[whichBox], whichBox, self.boxes[whichBox].current())
+        selcIndex = self.boxes[whichBox].current()
+        selcItem = self.boxes[whichBox].values[selcIndex]
+        self.higherEvents["e_transitionAdjusted"(event, whichBox, selcItem, self.boundTrans)
+        #whichBox, self.boxes[whichBox].current()
       self.boxes[box[0]].bind("<<ComboboxSelected>>",handler)
     tk.Label(superframe, text = "->").grid(row=0, column=1)
     tk.Label(superframe, text = "/").grid(row=1, column=1)
     self.deleteButton = tk.Button(superframe, text = "X")
     self.deleteButton.grid(row=0, column=3, columnspan=1)
     
+  def setupHigherEvents(self, higherEvents):
+    self.higherEvents = higherEvents
       
   def destroy(self):
     self.superframe.destroy()
@@ -329,7 +331,11 @@ class transControls():
     self.boxes["output"]["values"] = outputs
     if self.boxes["output"].current() < 0:
       self.boxes["output"].current(0)
-      
+  def pullValues(self):
+    self.boxes["origin"].set(self.boundTrans.origin.name)
+    self.boxes["destination"].set(self.boundTrans.destination.name)
+    self.boxes["trigger"].set(self.boundTrans.trigger)
+    self.boxes["output"].set(self.boundTrans.output)
 
     
 
@@ -368,8 +374,8 @@ class adjuster():
       item = self.transShapes[i]
       item.updateStateList(stateList)
       item.updateIOList(inputs, outputs)
-      print(i, stateList, item)
-  def __init__(self, root):
+      #print(i, stateList, item)
+  def __init__(self, root, higherEvents):
     self.root = root
     self.superframe = tk.LabelFrame(root, text="Configure", width=150, relief = tk.SUNKEN, borderwidth = 5)
     self.modeLabel = tk.Label(self.superframe, text="Click a state or transition to edit!")
@@ -383,20 +389,25 @@ class adjuster():
     self.addButton.pack()
     #self.transShapes.append(transControls(self.stateViewFrame))
     self.stateViewFrame.pack()
+    self.higherEvents = {}
     #self.packTrans()
     #self.updateTrans()
     print("Adjuster object initialised!")
+  # collection of events that point back to MAIN
+  def setupHigherEvents(self, higherEvents):
+    self.higherEvents = higherEvents
   def clear(self):
     for item in self.transShapes:
       item.destroy()
-      print("REMOVED",item.boundTrans)
+     # print("REMOVED",item.boundTrans)
     self.transShapes = []
-    print("STS",self.transShapes)
+    #print("STS",self.transShapes)
   def addTransition(self, transition):
     thisController = transControls(self.stateViewFrame, transition)
     self.transShapes.append(thisController)
     self.packTrans(thisController)
-    print("STS",self.transShapes)
+    return thisController
+    #print("STS",self.transShapes)
   #def clearTransitions()
   def setInputEnabled(self, enabled):
     self.stateControls.setInputEnabled(enabled)

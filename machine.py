@@ -17,6 +17,12 @@ class machine():
   def __init__(self):
     super()
 
+  def listStates(self):
+    sto = []
+    for item in self.allStates:
+      sto.append(item)
+    return sto
+
   def readPinOrKeep(self, val):
     if (type(val) == int) or (type(val) == float):
       return int(val)

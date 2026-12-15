@@ -39,11 +39,22 @@ def e_updateSelection(event):
   newSelection = o_board.selection
   # ignoring selectionType because I only have states
   selectedTransitions = machine.allTransitions[newSelection]
-  print("SELECTED", selectedTransitions)
+  #print("SELECTED", selectedTransitions)
+  stateList = machine.listStates()
+  triggerList = ["NONE","PLUS","MINUS"]
+  outputList = ["NONE", "MIN", "MAX"]
   for item in selectedTransitions:
-    print("SELC",item)
-    o_adjust.addTransition(item)
-  
+    #print("SELC",item)
+    thisController = o_adjust.addTransition(item)
+    thisController.updateStateList(stateList)
+    thisController.updateIOList(triggerList, outputList)
+    thisController.pullValues()
+
+#idk I'm tired
+def e_transitionAdjusted(event, whichBox, what, whom):
+  if whichBox == "trigger":
+    
+
 def e_stepMachine(event):
   MAINSTATE = "TEST"
   o_adjust.setInputEnabled(False)
