@@ -94,18 +94,26 @@ class board():
 
   
   def transArrow(self, origin, dest, radius, bend):
-    ofset = addVector(dest, origin, -1)
-    avgPosition = ((dest[0] + origin[0])/2, (dest[1] + origin[1])/2)
-    magnitude = math.sqrt((ofset[0]*ofset[0]) + (ofset[1]*ofset[1]))
-    direction = (ofset[0]/magnitude, ofset[1]/magnitude)
-    origPosition = addVector(origin, direction, radius)
-    destPosition = addVector(dest, direction, -1 * radius)
-    # the hard maths is done... time for Nonsense
-    visibilityOfset = scaleVector(rotateVector(direction, math.pi/2),bend)
-    origPosition = addVector(origPosition, visibilityOfset)
-    destPosition = addVector(destPosition, visibilityOfset)
-    midPosition = addVector(avgPosition, visibilityOfset, 2)
-    return (origPosition, midPosition, destPosition)
+    if origin == dest:
+      ofset = addVector((300,300), origin, 1)
+      magnitude = math.sqrt((ofset[0]*ofset[0]) + (ofset[1]*ofset[1]))
+      origPosition = addVector(origin, rotateVector(ofset, 0.3), radius/magnitude)
+      destPosition = addVector(origin, rotateVector(ofset, -0.3), radius/magnitude)
+      midPosition = addVector(origin, ofset, (radius+bend*2)/magnitude)
+      return (origPosition, midPosition, destPosition)
+    else:
+      ofset = addVector(dest, origin, -1)
+      avgPosition = ((dest[0] + origin[0])/2, (dest[1] + origin[1])/2)
+      magnitude = math.sqrt((ofset[0]*ofset[0]) + (ofset[1]*ofset[1]))
+      direction = (ofset[0]/magnitude, ofset[1]/magnitude)
+      origPosition = addVector(origin, direction, radius)
+      destPosition = addVector(dest, direction, -1 * radius)
+      # the hard maths is done... time for Nonsense
+      visibilityOfset = scaleVector(rotateVector(direction, math.pi/2),bend)
+      origPosition = addVector(origPosition, visibilityOfset)
+      destPosition = addVector(destPosition, visibilityOfset)
+      midPosition = addVector(avgPosition, visibilityOfset, 2)
+      return (origPosition, midPosition, destPosition)
     
 
   # draw the state as a circle at the given coords and bind the given function to its elements

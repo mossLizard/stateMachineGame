@@ -98,7 +98,7 @@ class machine():
     elif type(origin) == str:
       oldOrigin = None
       for item in self.allTransitions:
-        if target in item:
+        if target in self.allTransitions[item]:
           oldOrigin = item
         print("OO ",item, target)
       #print("  Assigning ORIGN", origin)
