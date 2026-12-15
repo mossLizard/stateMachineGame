@@ -2,11 +2,12 @@ from mechParts import *
 
 class machine():
   currentStateName = None
+  initialStateName = None
   puzzle = puzzle(isDummy = True) #dummy puzzle
   allStates = {} # ALL states tracked by the machine; indexed by name
   allTransitions = {} # transitions to new states; indexed by origin state name
   mechParameters = {} # maths inputs
-  pins = {"MEM" : 0, "TICK" : 0} # i/o puzzle pins. Always includes MEM.
+  pins = {"MEM" : 0, "TICK" : 0}# i/o puzzle pins. Always includes MEM.
   flags = {}
     # mismatch : Found a mismatch in this test case
     # fellInThePit : Entered a "pit" state that has no exit transitions.
@@ -63,6 +64,7 @@ class machine():
     self.allStates[stateName] = mechState(stateName)
     if len(self.allStates) <= 1:
       self.currentStateName = stateName
+      self.initialStateName = stateName
       print("  Machine now starts at state",stateName)
   
   def addTransition(self, origin, destination, trigger, output = "NONE"):
@@ -95,6 +97,11 @@ class machine():
       self.allTransitions[oldOrigin].remove(target)
   def test_getCurrentState(self):
     print(currentState)
+
+  def reset(self):
+    self.currentStateName = self.initialStateName
+    self.pins = {"MEM" : 0, "TICK" : 0}
+    
 
   def takeStep(self, trigger, loud = True):
     currentStateName = self.currentStateName

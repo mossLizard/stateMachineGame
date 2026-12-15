@@ -20,13 +20,28 @@ def circle(position, radius, resolution):
   return outbox
 
 
+root = tk.Tk()
+root.configure()
+#root.geometry('720x540')
+root.geometry('812x721')
+root.minsize(812,721)
+root.title("Horrid State Machine")
 
-
-def e_stepMachine():
-  MAINSTATE = "RUN"
+MAINSTATE = "EDIT"
+print(machine)
+o_board = board(root)
+o_timeline = timeline(root)
+o_adjust = adjuster(root)
+  
+def e_stepMachine(event):
+  MAINSTATE = "TEST"
+  o_adjust.setInputEnabled(False)
+  machine.takeStep("NONE")
   pass
-def e_resetMachine():
+def e_resetMachine(event):
   MAINSTATE = "EDIT"
+  o_adjust.setInputEnabled(True)
+  machine.reset()
   pass
 
 def testMachineSetup():
@@ -43,26 +58,13 @@ def testMachineSetup():
 
 
 if __name__ == "__main__"  :
-  MAINSTATE = "EDIT"
-  root = tk.Tk()
-  root.configure()
-  #root.geometry('720x540')
-  root.geometry('812x721')
-  root.minsize(812,721)
-  root.title("Horrid State Machine")
   #monospaceFont = ("Courier", 10, "normal")
 
-  print(machine)
-  o_board = board(root)
-  o_timeline = timeline(root)
-  o_adjust = adjuster(root)
   o_board.superframe.grid(row = 0, column = 0, columnspan = 1, sticky = "nw", padx = 3, pady = 3)
   o_adjust.superframe.grid(row = 0, column = 1, sticky = "ne", padx = 3, pady = 3)
   o_timeline.superframe.grid(row = 1, column = 0, columnspan = 4, sticky = "sw", padx = 3, pady = 3)
-  #root.columnconfigure(0, weight=1)
-  #root.columnconfigure(1, weight=0)
-  #root.rowconfigure(0, weight=1)
-  #root.rowconfigure(1, weight=0)
+  o_timeline.controls.buttons["step"].bind('<Button-1>',e_stepMachine)
+  o_timeline.controls.buttons["stop"].bind('<Button-1>',e_resetMachine)
   o_adjust.setInputEnabled(True)
 
   o_timeline.testPop()
