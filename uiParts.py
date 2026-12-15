@@ -3,6 +3,8 @@ from tkinter import ttk
 import tkinter.font as tkFont
 from util import *
 
+
+
 class board():
   action = "SELECT"
   root = None
@@ -20,10 +22,16 @@ class board():
                             width=400, height=400,
                             relief = tk.SUNKEN)
     self.canvas.pack()
+    states = {}
+    transitions = []
     #self.e_stateClick = e_stateClick
     #self.e_arrowClick = e_arrowClick
     #self.canvas.
     print("Board object initialised!")
+  def reset(self):
+    self.canvas.delete('all')
+    states = {}
+    transitions = []
   def refresh(self):
     tmpItem = self.canvas.create_line((0,0),(400,400))
     self.canvas.delete(tmpItem)
@@ -45,9 +53,18 @@ class board():
       else:
         self.canvas.itemconfigure(shapes[0], outline="black", width = 1) #oval
 
+  # makes a circle of points. Cloning it here for easy use.
+  def circle(self, position, radius, resolution):
+    outbox = []
+    for i in range(resolution):
+      fac = (i / resolution) * math.pi * -2
+      outbox.append(
+          (position[0] + radius * math.cos(fac),
+           position[1] + radius * math.sin(fac))
+        )
+    return outbox
 
 
-        
   # draw the state as a circle at the given coords and bind the given function to its elements
   def addState(self, state, position):
     #print("Drawing", state, "at", position) # I love you __str__
@@ -100,6 +117,20 @@ class board():
     self.selectionType = newSelectionType
     self.setHighlightState(self.selection, self.selectionType, True)
         
+  def loadFromMachine(self, machine):
+    states = machine.allStates
+    print(states)
+    stateCircle = self.circle((200,200),110,len(states))
+    circleIndex = 0
+    for item in states:
+      self.addState(states[item],stateCircle[circleIndex])
+      circleIndex = circleIndex + 1
+      
+    transitions = machine.allTransitions
+    for state in transitions:
+      for item in transitions[state]:
+        print(state, item)
+        self.addTransition(item)
 
 
 

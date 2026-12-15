@@ -75,20 +75,27 @@ class machine():
       trigger, output)
     originNode.append(newTransition)
     self.allTransitions[origin] = originNode
-    
+  def delState(self, stateName):
+    self.allStates.pop(stateName)
+    self.allTransitions.pop(stateName)
+    #self.allTransitions[origin].remove(target)
+  def delTransition(self, origin, transIndex):
+    target = self.allTransitions[origin][transIndex]
+    self.allTransitions[origin].remove(target)
   def moveTransition(self, oldOrigin, transIndex, origin = None, destination = None):
-    print("Moving transition", oldOrigin, ">", transIndex)
-    if type(destination) == "string":
-      print(" Assigning DESTINATION", destination)
-    elif type(origin) == "string":
-      print("  Assigning ORIGN", origin)
+    #print("Moving transition", oldOrigin, "#", transIndex)
+    target = self.allTransitions[oldOrigin][transIndex]
+    if type(destination) == str:
+      #print(" Assigning DESTINATION", destination)
+      target.destination = destination
+    elif type(origin) == str:
+      #print("  Assigning ORIGN", origin)
+      target.origin = origin
+      self.allTransitions[origin].append(target)
+      self.allTransitions[oldOrigin].remove(target)
   def test_getCurrentState(self):
     print(currentState)
 
-  # takes a lits of transitions and runs comparisons to see which of them is able to be taken
-  def judgeTransition(self, transitions):
-    print()
-  
   def takeStep(self, trigger, loud = True):
     currentStateName = self.currentStateName
     self.output = "NONE"
@@ -116,9 +123,9 @@ class machine():
             trans_high.append(thisTrans)
       if loud:
         print("  No. of TRANSITIONS FROM", currentStateName, ":", len(matchingTransitions))
-        print("  VALID HIGH", trans_high)
-        print("  VALID MID ", trans_mid)
-        print("  VALID LOW ", trans_low)
+        #print("  VALID HIGH", trans_high)
+        #print("  VALID MID ", trans_mid)
+        #print("  VALID LOW ", trans_low)
       self.flags["needTransition"] = True
       for trans_subset in (trans_high, trans_mid, trans_low):
         if self.flags["needTransition"]:

@@ -7,7 +7,7 @@ from util import * # reusing a vec2 thing I made for a previous project
 
 from mechParts import *
 from uiParts import *
-from machine import machine
+from machine import *
 
 def circle(position, radius, resolution):
   outbox = []
@@ -29,6 +29,18 @@ def e_resetMachine():
   MAINSTATE = "EDIT"
   pass
 
+def testMachineSetup():
+  testStates = ("Zero","One","Two","Three","Four")
+  testTrans = (("Zero","One", "PLUS"),("One","Two", "PLUS"),("Two","Three", "PLUS", "MAX"),
+               ("Three","Two", "MINUS"),("Three","One", "MINUS"),("One","Zero", "MINUS", "MIN"))
+  for item in testStates:
+    machine.addState(item)
+  for item in testTrans:
+    if len(item) == 4:
+      machine.addTransition(item[0], item[1], item[2], item[3])
+    else:
+      machine.addTransition(item[0], item[1], item[2])
+
 
 if __name__ == "__main__"  :
   MAINSTATE = "EDIT"
@@ -40,7 +52,7 @@ if __name__ == "__main__"  :
   root.title("Horrid State Machine")
   #monospaceFont = ("Courier", 10, "normal")
 
-  #machine
+  print(machine)
   o_board = board(root)
   o_timeline = timeline(root)
   o_adjust = adjuster(root)
@@ -57,16 +69,8 @@ if __name__ == "__main__"  :
   #o_board.drawTestShape()
   
   #o_board.drawStateCircle(mechState("TEST"),(60,60))
-  sampleStates = []
-  sampleTrans = []
-  sampleStateNames = ["A","B","C"]
-  sampleStatePosts = circle((200,200),130,len(sampleStateNames))
-  for i in range(len(sampleStateNames)):
-    sampleStates.append(mechState(sampleStateNames[i]))
-    o_board.addState(sampleStates[i],sampleStatePosts[i])
-  for i in range(len(sampleStates)):
-    sampleTrans.append(mechTrans(sampleStates[i],sampleStates[(i-1)%len(sampleStateNames)]))
-    o_board.addTransition(sampleTrans[i])
+  testMachineSetup()
+  o_board.loadFromMachine(machine)
   
 
   #o_board.clear()
