@@ -22,6 +22,7 @@ class board():
   transitions = {} #state name -> index -> shape "hashes"
   selection = ""
   selectionType = ""
+  events = {}
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text = "Board",
@@ -36,6 +37,8 @@ class board():
     #self.e_arrowClick = e_arrowClick
     #self.canvas.
     print("Board object initialised!")
+  def setupHigherEvents(self, events):
+    self.events = events
   def clear(self):
     self.canvas.delete('all')
     states = {}
@@ -49,6 +52,7 @@ class board():
   def e_stateClick(self, event, stateName):
     if self.action == "SELECT":
       self.updateSelection(stateName, "STATE")
+      self.events["e_updateSelection"](event)
     #self.canvas.after(10,self.refresh)
   def setHighlightState(self, item, itemType, highlight):
     if itemType == "STATE":
@@ -274,14 +278,13 @@ class timeline():
 
 class transControls():
   IE = True
-  #outvars = {}
-  #buttons = {}
-  def __init__(self, root):
+  def __init__(self, root, transition):
     self.root = root
     self.boxes = {}
     superframe = tk.Frame(root, relief = tk.RIDGE)
     self.superframe = superframe
-    # weh. not copying and [asting all that
+    self.boundTrans = transition # wish that were me...
+    # ACTUAL description: points to the transition this controls. Hopefully.
     layout = (("origin",     0,0,"state"  ),
               ("destination",0,2,"state"  ),
               ("trigger",    1,0,"trigger"),
@@ -291,10 +294,19 @@ class transControls():
       self.boxes[box[0]] = ttk.Combobox(superframe,
                                            width = 6, state = "readonly")
       self.boxes[box[0]].grid(row=box[1], column=box[2])
+      def handler(event, whichBox = box[0]):
+        #print(self.boxes[whichBox])
+        #print(self.boxes[whichBox].current())
+        return whichBox, self.boxes[whichBox].current()
+      self.boxes[box[0]].bind("<<ComboboxSelected>>",handler)
     tk.Label(superframe, text = "->").grid(row=0, column=1)
     tk.Label(superframe, text = "/").grid(row=1, column=1)
     self.deleteButton = tk.Button(superframe, text = "X")
     self.deleteButton.grid(row=0, column=3, columnspan=1)
+    
+      
+  def destroy(self):
+    self.superframe.destroy()
   def setInputEnabled(self, enabled):
     for item in self.boxes:
       if enabled:
@@ -346,10 +358,11 @@ class adjuster():
   transShapes = []
   sampleStateList = ["A","B","C"]
   #superframe = rk.LabelFrame()
-  def packTrans(self):
-    for item in self.transShapes:
-      #print(item)
-      item.superframe.pack(padx = 1, pady=4)
+  
+  # wish I could do that
+  # ACTUAL description: packs the transition controller object in the list.
+  def packTrans(self, item):
+    item.superframe.pack(padx = 1, pady=4)
   def updateTrans(self, stateList = ["A","B","C"], inputs = ["NONE"], outputs = ["NONE"]):
     for i in range(len(self.transShapes)):
       item = self.transShapes[i]
@@ -368,13 +381,20 @@ class adjuster():
     self.stateViewFrame = tk.LabelFrame(self.superframe, text="Transitions")
     self.addButton = tk.Button(self.stateViewFrame, text = "Add Transition")
     self.addButton.pack()
-    self.transShapes.append(transControls(self.stateViewFrame))
-    self.transShapes.append(transControls(self.stateViewFrame))
-    self.transShapes.append(transControls(self.stateViewFrame))
+    #self.transShapes.append(transControls(self.stateViewFrame))
     self.stateViewFrame.pack()
-    self.packTrans()
-    self.updateTrans()
+    #self.packTrans()
+    #self.updateTrans()
     print("Adjuster object initialised!")
+  def clear(self):
+    for item in self.transShapes:
+      item.destroy()
+      self.transShapes.remove(item)
+  def addTransition(self, transition):
+    thisController = transControls(self.stateViewFrame, transition)
+    self.transShapes.append(thisController)
+    self.packTrans(thisController)
+  #def clearTransitions()
   def setInputEnabled(self, enabled):
     self.stateControls.setInputEnabled(enabled)
     for item in self.transShapes:

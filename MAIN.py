@@ -32,6 +32,15 @@ print(machine)
 o_board = board(root)
 o_timeline = timeline(root)
 o_adjust = adjuster(root)
+
+# clicked one of the states
+def e_updateSelection(event):
+  o_adjust.clear()
+  newSelection = o_board.selection
+  # ignoring selectionType because I only have states
+  selectedTransitions = machine.allTransitions[newSelection]
+  print("SELECTED", selectedTransitions)
+  pass
   
 def e_stepMachine(event):
   MAINSTATE = "TEST"
@@ -43,6 +52,10 @@ def e_resetMachine(event):
   o_adjust.setInputEnabled(True)
   machine.reset()
   pass
+
+o_board.setupHigherEvents({
+  "e_updateSelection": e_updateSelection
+  })
 
 def testMachineSetup():
   testStates = ("Zero","One","Two","Three","Four")
