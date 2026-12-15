@@ -63,7 +63,7 @@ def e_transitionAdjusted(event, whichBox, what, whom):
   elif whichBox == "origin":
     major = True
     machine.moveTransition(whom, origin =what)
-  if major:
+  if major or True:
     o_board.clear()
     o_board.loadFromMachine(machine)
     o_board.updateSelection(o_board.selection, "STATE")
