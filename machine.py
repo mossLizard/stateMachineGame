@@ -66,8 +66,9 @@ class machine():
     if transition.pin != None:
       self.runPinSet(transition.pin)
   
-  def addState(self, stateName, stateData = {}):
+  def addState(self, stateName):
     self.allStates[stateName] = mechState(stateName)
+    self.allTransitions[stateName] = []
     if len(self.allStates) <= 1:
       self.currentStateName = stateName
       self.initialStateName = stateName

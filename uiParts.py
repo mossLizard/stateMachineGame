@@ -195,6 +195,7 @@ class board():
       
     transitions = machine.allTransitions
     for state in transitions:
+      self.transitions[state] = []
       for item in transitions[state]:
         #print(state, item)
         self.addTransition(item)
@@ -393,6 +394,7 @@ class stateControls():
   def setupHigherEvents(self, higherEvents):
     self.higherEvents = higherEvents
     self.buttons["add"].bind("<Button-1>", higherEvents["e_askMakeState"])
+    self.buttons["delete"].bind("<Button-1>", higherEvents["e_askDeleteState"])
   def setInputEnabled(self, enabled):
     for item in self.buttons:
       if enabled:

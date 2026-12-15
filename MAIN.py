@@ -73,10 +73,25 @@ def e_transitionAdjusted(event, whichBox, what, whom):
   else:
     o_board.updateFromMachine(machine)
 
+
+def e_askDeleteState(event):
+  global root
+  result = messagebox.askyesno("Delete state", "Delete currently selected state which I could probably go get the name of but?")
+  if result:
+    machine.delState(o_board.selection)
+    o_board.clear()
+    o_board.loadFromMachine(machine)
+    o_board.updateSelection(o_board.selection, "STATE")
+    
 def e_askMakeState(event):
   global root
-  return simpledialog.askstring("New state", "Enter a name for the state",
+  result = simpledialog.askstring("New state", "Enter a name for the state",
                                 parent=root)
+  if type(result) == str:
+    machine.addState(result)
+    o_board.clear()
+    o_board.loadFromMachine(machine)
+    o_board.updateSelection(o_board.selection, "STATE")
 
 def e_stepMachine(event):
   MAINSTATE = "TEST"
@@ -94,11 +109,12 @@ def e_resetMachine(event):
   pass
 
 o_board.setupHigherEvents({
-  "e_updateSelection": e_updateSelection
+  "e_updateSelection" : e_updateSelection
   })
 o_adjust.setupHigherEvents({
-  "e_transitionAdjusted": e_transitionAdjusted,
-  "e_askMakeState": e_askMakeState
+  "e_transitionAdjusted" : e_transitionAdjusted,
+  "e_askMakeState" : e_askMakeState,
+  "e_askDeleteState" : e_askDeleteState
   })
 
 def testMachineSetup():
