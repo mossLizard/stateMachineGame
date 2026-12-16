@@ -1,7 +1,5 @@
 import tkinter as tk
 from tkinter import ttk
-import tkinter.font as tkFont
-from util import *
 
 def rotateVector(vector, angle):
   return (

@@ -3,9 +3,6 @@
 import tkinter as tk
 from tkinter import messagebox # why does this need to be separate.
 from tkinter import simpledialog
-#import tkinter.ttk as ttk
-from util import * # reusing a vec2 thing I made for a previous project
-
 
 from mechParts import *
 from uiParts import *

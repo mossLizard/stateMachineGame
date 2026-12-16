@@ -1,7 +1,5 @@
 import tkinter as tk
 import random
-#from util import *
-
 
 class solution():
   name = ""
