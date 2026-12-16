@@ -28,7 +28,7 @@ class board():
     self.superframe = tk.LabelFrame(root, text = "Board",
                                     relief = tk.SUNKEN, borderwidth = 5)
     self.canvas = tk.Canvas(self.superframe,
-                            width=600, height=600,
+                            width=700, height=600,
                             relief = tk.SUNKEN)
     self.canvas.pack()
     states = {}
@@ -47,7 +47,7 @@ class board():
     states = {}
     transitions = {}
   def refresh(self):
-    tmpItem = self.canvas.create_rectangle((0,0),(600,600))
+    tmpItem = self.canvas.create_rectangle((0,0),(700,600))
     self.canvas.delete(tmpItem)
   def e_stateClick(self, event, stateName):
     if self.action == "SELECT":
@@ -95,7 +95,7 @@ class board():
   
   def transArrow(self, origin, dest, radius, bend):
     if origin == dest:
-      ofset = addVector((300,300), origin, 1)
+      ofset = addVector((350,300), origin, 1)
       magnitude = math.sqrt((ofset[0]*ofset[0]) + (ofset[1]*ofset[1]))
       origPosition = addVector(origin, rotateVector(ofset, 0.3), radius/magnitude)
       destPosition = addVector(origin, rotateVector(ofset, -0.3), radius/magnitude)
@@ -187,7 +187,7 @@ class board():
   def loadFromMachine(self, machine):
     states = machine.allStates
     #print(states)
-    stateCircle = self.circle((300,300),200,len(states))
+    stateCircle = self.circle((350,300),220,len(states))
     circleIndex = 0
     for item in states:
       self.addState(states[item],stateCircle[circleIndex])
@@ -311,6 +311,9 @@ class timeline():
   ## populate timeline based on lists o inputs and outputs
   def clear(self):
     pass
+  def highlight(self, index, stripId, highlight = "selected"):
+    strip = self.strips[stripId]
+    strip.highlight(index, highlight)
 
 class transControls():
   IE = True
@@ -408,18 +411,20 @@ class stateControls():
 class adjuster():
   root = None
   transShapes = []
-  sampleStateList = ["A","B","C"]
+  stateList = []
+  triggerList = []
+  outputList = []
   #superframe = rk.LabelFrame()
   
   # wish I could do that
   # ACTUAL description: packs the transition controller object in the list.
   def packTrans(self, item):
     item.superframe.pack(padx = 1, pady=4)
-  def updateTrans(self, stateList = ["A","B","C"], inputs = ["NONE"], outputs = ["NONE"]):
+  def updateTrans(self):
     for i in range(len(self.transShapes)):
       item = self.transShapes[i]
-      item.updateStateList(stateList)
-      item.updateIOList(inputs, outputs)
+      item.updateStateList(self.stateList)
+      item.updateIOList(self.triggerList, self.outputList)
       #print(i, stateList, item)
   def __init__(self, root):
     self.root = root
@@ -447,6 +452,11 @@ class adjuster():
     self.addButton.bind("<Button-1>", self.higherEvents["e_askMakeTransition"])
     #e_transitionAdjusted
     #e_askMakeState
+  def setLists(self, states, puzzleData):
+    self.stateList = states
+    self.triggerList = puzzleData["alp_trigger"]
+    self.outputList = puzzleData["alp_output"]
+    
   def clear(self):
     for item in self.transShapes:
       item.destroy()
@@ -458,6 +468,7 @@ class adjuster():
     self.transShapes.append(thisController)
     self.packTrans(thisController)
     thisController.setupHigherEvents(self.higherEvents)
+    thisController.updateIOList(self.triggerList, self.outputList)
     return thisController
     #print("STS",self.transShapes)
   #def clearTransitions()

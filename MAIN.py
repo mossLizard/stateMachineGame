@@ -45,8 +45,8 @@ def circle(position, radius, resolution):
 root = tk.Tk()
 root.configure()
 #root.geometry('720x540')
-root.geometry('812x721')
-root.minsize(812,721)
+root.geometry('912x721')
+root.minsize(912,721)
 root.title("Horrid State Machine")
 
 MAINSTATE = "EDIT"
@@ -63,14 +63,11 @@ def e_updateSelection(event):
   selectedTransitions = machine.allTransitions[newSelection]
   #print("SELECTED", selectedTransitions)
   stateList = machine.listStates()
-  triggerList = ["NONE","PLUS","MINUS"]
-  outputList = ["NONE", "MIN", "MAX"]
   for item in selectedTransitions:
     #print("SELC",item)
     
     thisController = o_adjust.addTransition(item)
     thisController.updateStateList(stateList)
-    thisController.updateIOList(triggerList, outputList)
     thisController.pullValues()
 
 #idk I'm tired
@@ -114,7 +111,7 @@ def e_askDeleteTransition(event, transition):
     o_board.updateSelection(o_board.selection, "STATE")
     
 def e_askMakeTransition(event): # AKA going to get your new ID
-    machine.addTransition(o_board.selection, o_board.selection, "NONE", "NONE")
+    machine.addTransition(o_board.selection, o_board.selection, "None", "None")
     e_updateSelection(event)
     #o_board.clear()
     #o_board.loadFromMachine(machine)
@@ -134,7 +131,7 @@ def e_stepMachine(event):
   MAINSTATE = "TEST"
   o_board.action = "TEST"
   o_adjust.setInputEnabled(False)
-  machine.takeStep("NONE")
+  machine.takeStep("None")
   o_board.updateCurrent(machine.currentStateName)
   pass
 def e_resetMachine(event):
@@ -179,6 +176,7 @@ if __name__ == "__main__"  :
   o_timeline.controls.buttons["step"].bind('<Button-1>',e_stepMachine)
   o_timeline.controls.buttons["stop"].bind('<Button-1>',e_resetMachine)
   o_adjust.setInputEnabled(True)
+  o_adjust.setLists(machine.listStates(),PUZZLE.data)
 
   #o_timeline.testPop()
   print(PUZZLE.data)
@@ -186,7 +184,8 @@ if __name__ == "__main__"  :
   #o_board.drawTestShape()
   
   #o_board.drawStateCircle(mechState("TEST"),(60,60))
-  testMachineSetup()
+  #testMachineSetup()
+  machine.addState("Start")
   o_board.loadFromMachine(machine)
   #o_board.clear()
   

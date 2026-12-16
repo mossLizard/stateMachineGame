@@ -89,8 +89,8 @@ class pinSet():
 class mechTrans():
   origin = "" # state name
   destination = ""
-  trigger = "NONE"
-  output = "NONE"
+  trigger = "None"
+  output = "None"
   priority = "HIGH"
   isVital = False
   isLocked = False
@@ -98,7 +98,7 @@ class mechTrans():
   pin = None
   startPos = (0,0)
   endPos = (0,0)
-  def __init__(self, origin, destination, trigger="NONE", output = "NONE"):
+  def __init__(self, origin, destination, trigger="None", output = "None"):
     if(origin == None or destination == None):
       raise Exception("Did not supply destination or origin for transition!")
     print("Creating new transition (", origin, ">", destination, ")")
