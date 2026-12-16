@@ -19,6 +19,7 @@ class puzzle():
     pass
   def genPreset_turnstile(self, length = 24, seed = 0):
     sto = {"trigger" : ["Push","Coin","Push","None","Coin","Coin","Push"],"outputs" : ["None","None","Turn","None","None","None","Turn"],
+      "empty" : ["None","None","None","None","None","None","None"],
       "alp_trigger" : ["None","Coin", "Push"],
       "alp_output" : ["None","Turn"]}
     state = "LOCKED"
