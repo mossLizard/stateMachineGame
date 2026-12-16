@@ -26,7 +26,7 @@ class puzzle():
     self.runner = self.genPreset_turnstile
     for i in range(length - 7):
       if state == "LOCKED":
-        choice = random.randint(0,5)
+        choice = random.randint(0,2)
         if choice == 0:
           sto["trigger"].append("Push")
         elif choice == 1:
@@ -36,7 +36,7 @@ class puzzle():
           sto["trigger"].append("None")
         sto["outputs"].append("None")
       else:
-        choice = random.randint(0,5)
+        choice = random.randint(0,2)
         if choice == 0:
           sto["trigger"].append("Push")
           sto["outputs"].append("Turn")

@@ -237,8 +237,15 @@ class timestrip():
   def clear(self):
     for seg in segments:
       seg.destroy()
-  def popMetronome(self, length):
-    pass
+  def highlight(self, index, highlight = "okay"):
+    segment = self.segments[index]
+    if highlight == "okay":
+      segment.config(bg = "green", fg = "black")
+    elif highlight == "mismatch":
+      segment.config(bg = "red", fg = "white")
+    else:
+      segment.config(bg = "white", fg = "black")
+      
   def populate(self, inbox, style = "text"):
     lastInput = "None"
     segments = list()
@@ -258,7 +265,7 @@ class timestrip():
       segments[i].config(width=4*segmentLength[i])
       segments[i].grid(row = self.row, column = stepAcc, columnspan = segmentLength[i])
       stepAcc = stepAcc + segmentLength[i]
-
+    self.segments = segments
 class timelineControls():
   root = None
   buttons = {}
@@ -311,9 +318,11 @@ class timeline():
   ## populate timeline based on lists o inputs and outputs
   def clear(self):
     pass
-  def highlight(self, index, stripId, highlight = "selected"):
-    strip = self.strips[stripId]
-    strip.highlight(index, highlight)
+  def highlight(self, index, highlight = "okay"):
+    if index < 0:
+      return False
+    for strip in self.strips:
+      strip.highlight(index, highlight)
 
 class transControls():
   IE = True

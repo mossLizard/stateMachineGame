@@ -131,7 +131,16 @@ def e_stepMachine(event):
   MAINSTATE = "TEST"
   o_board.action = "TEST"
   o_adjust.setInputEnabled(False)
-  machine.takeStep("None")
+  trigger = "None"
+  triggerList = PUZZLE.data["trigger"]
+  tick = machine.pins["TICK"]
+  if tick > 0 and tick < len(triggerList):
+    trigger = triggerList[tick]
+  machine.takeStep(trigger)
+  if machine.checkStep(PUZZLE.data["outputs"][tick]):
+    o_timeline.highlight(tick,"okay")
+  else:
+    o_timeline.highlight(tick,"mismatch")
   o_board.updateCurrent(machine.currentStateName)
   pass
 def e_resetMachine(event):
