@@ -398,11 +398,11 @@ class stateControls():
   def __init__(self, root):
     self.root = root
     self.superframe = tk.Frame(root, relief = tk.RIDGE)
-    self.buttons["delete"] = tk.Button(self.superframe, text = "Delete")
-    self.buttons["add"] = tk.Button(self.superframe, text = "Add")
+    self.buttons["delete"] = tk.Button(self.superframe, text = "Delete State")
+    self.buttons["add"] = tk.Button(self.superframe, text = "Add State")
     # pin set controller goes here
-    self.buttons["delete"].grid(row=0, column=0)
-    self.buttons["add"].grid(row=0, column=1)
+    self.buttons["delete"].pack()
+    self.buttons["add"].pack()
     print("State controls initialised!")
   def setupHigherEvents(self, higherEvents):
     self.higherEvents = higherEvents
@@ -436,11 +436,11 @@ class adjuster():
   def __init__(self, root):
     self.root = root
     self.superframe = tk.LabelFrame(root, text="Configure", width=150, relief = tk.SUNKEN, borderwidth = 5)
-    self.modeLabel = tk.Label(self.superframe, text="Click a state or transition to edit!")
-    self.modeLabel.pack()
+    self.modeLabel = tk.Label(self.superframe, text="Click a state to edit!")
+    self.modeLabel.pack(fill = "both")
     # TODO: rename stateViewFrame
-    self.stateViewFrame = tk.LabelFrame(self.superframe, text="State")
-    self.stateViewFrame.pack()
+    self.stateViewFrame = tk.LabelFrame(self.superframe)
+    self.stateViewFrame.pack(fill = "x")
     self.stateControls = stateControls(self.stateViewFrame)
     self.stateControls.superframe.pack(fill = "x")
     self.stateViewFrame = tk.LabelFrame(self.superframe, text="Transitions")
@@ -449,7 +449,11 @@ class adjuster():
     #self.transShapes.append(transControls(self.stateViewFrame))
     self.stateViewFrame.pack()
     self.higherEvents = {}
-    #self.packTrans()
+    self.descFrame = tk.LabelFrame(self.superframe, text="Puzzle")
+    self.descFrame.pack()
+    self.desc = tk.Label(self.descFrame, wraplength = 180, justify = "left",
+                         text = "And those that perish in the sea, the sea shall not hold them! Though they be broken and scattered, they will be made whole!")
+    self.desc.pack()
     #self.updateTrans()
     print("Adjuster object initialised!")
   # collection of events that point back to MAIN
@@ -463,7 +467,8 @@ class adjuster():
     self.stateList = states
     self.triggerList = puzzleData["alp_trigger"]
     self.outputList = puzzleData["alp_output"]
-    
+    if "desc" in puzzleData:
+      self.desc.config(text = puzzleData["desc"])
   def clear(self):
     for item in self.transShapes:
       item.destroy()

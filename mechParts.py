@@ -21,8 +21,7 @@ class puzzle():
     sto = {"trigger" : [],"outputs" : [],
       "empty" : [],
       "alp_trigger" : ["None","in"],
-      "alp_output" : ["None","out"],
-           "desc" : "test"}
+      "alp_output" : ["None","out"]}
     for i in range(length):
       sto["trigger"].append("None")
       sto["outputs"].append("None")
@@ -30,15 +29,38 @@ class puzzle():
     self.data = sto
     return sto
   def genPreset_gumballs(self, length = 24, seed = 0):
-    sto = {"trigger" : [],"outputs" : [],
-      "empty" : [],
-      "alp_trigger" : ["None","in"],
-      "alp_output" : ["None","out"],
+    sto = {"trigger" : ["+5c","+10c","+5c","Turn"],"outputs" : ["None","None","None","Gum"],
+      "empty" : ["None","None","None","None"],
+      "alp_trigger" : ["None","+10c","+5c","Turn"],
+      "alp_output" : ["None","Gum","Coin","Full"],
            "desc" : "Installed in a gumball machine. Gumballs are 20 cash exactly. Turning the knob when less than 20c is in the machine Returns any stored coins. Turning it with 20c in dispenses a gumball. The machine returns a Full signal if it would go above 20c."}
-    for i in range(length):
-      sto["trigger"].append("None")
-      sto["outputs"].append("None")
+    acc = 0
+    for i in range(length - 3):
       sto["empty"].append("None")
+      choice = random.randint(0,3)
+      if choice == 0:
+        sto["trigger"].append("Turn")
+        if acc == 20:
+          sto["outputs"].append("Gum")
+        elif acc == 0:
+          sto["outputs"].append("None")
+        else:
+          sto["outputs"].append("Coin")
+        acc = 0
+      elif choice >= 2:
+        sto["trigger"].append("+5c")
+        if acc == 20:
+          sto["outputs"].append("Full")
+        else:
+          acc = acc + 5
+          sto["outputs"].append("None")
+      else:
+        sto["trigger"].append("+10c")
+        if acc >= 15:
+          sto["outputs"].append("Full")
+        else:
+          acc = acc + 10
+          sto["outputs"].append("None")
     self.data = sto
     return sto
   
@@ -49,7 +71,6 @@ class puzzle():
       "alp_output" : ["None","Turn"],
            "desc" : "Installed in a coin-operated turnstile that starts locked. When a coin is added, the machine unlocks, allowing it to turn when pushed, before locking again."}
     state = "LOCKED"
-    self.runner = self.genPreset_turnstile
     for i in range(length - 7):
       sto["empty"].append("None")
       if state == "LOCKED":
@@ -74,6 +95,27 @@ class puzzle():
         else:
           sto["trigger"].append("None")
           sto["outputs"].append("None")
+    self.data = sto
+    return sto
+  def genPreset_compass(self, length = 24, seed = 0):
+    sto = {"trigger" : [],"outputs" : [],
+      "empty" : [],
+      "alp_trigger" : ["None", "Left", "Right"],
+      "alp_output" : ["None", "North", "East", "South", "West"],
+           "desc" : "Installed in a coin-operated turnstile that starts locked. When a coin is added, the machine unlocks, allowing it to turn when pushed, before locking again."}
+    state = 0
+    for i in range(length):
+      sto["empty"].append("None")
+      choice = random.randint(0,3)
+      if choice == 0:
+        sto["trigger"].append("Right")
+        state = (state + 1)%4
+      elif choice == 1:
+        sto["trigger"].append("Right")
+        state = (state - 1)%4
+      else:
+        sto["trigger"].append("None")
+      sto["outputs"].append(sto["alp_output"][state + 1])
     self.data = sto
     return sto
           

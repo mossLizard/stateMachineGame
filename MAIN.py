@@ -25,12 +25,18 @@ def puzzleSelection():
   bttn1 = tk.Button(root_selector, text = "Turnstile", font = FONTS["medium"])
   bttn1.bind("<Button-1>",selectP1)
   bttn1.pack()
+  def selectP2(event):
+    PUZZLE.genPreset_gumballs()
+    root_selector.destroy()
+  bttn2 = tk.Button(root_selector, text = "Gumball Machine", font = FONTS["medium"])
+  bttn2.bind("<Button-1>",selectP2)
+  bttn2.pack()
   def selectP0(event):
     PUZZLE.genPreset_free()
     root_selector.destroy()
-  bttn2 = tk.Button(root_selector, text = "Nothing", font = FONTS["medium"])
-  bttn2.bind("<Button-1>",selectP0)
-  bttn2.pack()
+  bttn0 = tk.Button(root_selector, text = "Nothing", font = FONTS["medium"])
+  bttn0.bind("<Button-1>",selectP0)
+  bttn0.pack()
   root_selector.mainloop()
 puzzleSelection()
 print("PUZZLEDATA",PUZZLE.data)
@@ -51,8 +57,8 @@ def circle(position, radius, resolution):
 root = tk.Tk()
 root.configure()
 #root.geometry('720x540')
-root.geometry('912x721')
-root.minsize(912,721)
+root.geometry('950x730')
+root.minsize(950,730)
 root.title("Horrid State Machine")
 
 MAINSTATE = "EDIT"
