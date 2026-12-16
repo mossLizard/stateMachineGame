@@ -7,7 +7,7 @@ class machine():
   allTransitions = {} # transitions to new states; indexed by origin state name
   mechParameters = {} # maths inputs
   pins = {"MEM" : 0, "TICK" : -1}# i/o puzzle pins. Always includes MEM.
-  flags = {"mismatch" : False, "fellInThePit" : False}
+  flags = {"mismatch" : 0, "fellInThePit" : False}
     # mismatch : Found a mismatch in this test case
     # fellInThePit : Entered a "pit" state that has no exit transitions.
   def __init__(self):
@@ -105,16 +105,16 @@ class machine():
   def reset(self):
     self.currentStateName = self.initialStateName
     self.pins = {"MEM" : 0, "TICK" : -1}
-    self.flags = {"mismatch" : False, "fellInThePit" : False}
+    self.flags = {"mismatch" : 0, "fellInThePit" : False}
   def checkStep(self, realOutput):
     if self.output != realOutput:
-      self.flags["mismatch"] = True
+      self.flags["mismatch"] = self.flags["mismatch"] + 1
       return False
     return True
   def validate(self):
-    if self.flags["mismatch"]:
-      return False
-    return True
+    if self.flags["mismatch"] > 0:
+      return (False, "mismatch", self.flags["mismatch"])
+    return (True, "")
 
   def takeStep(self, trigger, loud = True):
     currentStateName = self.currentStateName

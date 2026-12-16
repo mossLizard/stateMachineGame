@@ -90,7 +90,6 @@ def e_transitionAdjusted(event, whichBox, what, whom):
   else:
     o_board.updateFromMachine(machine)
 
-
 def e_askDeleteState(event):
   global root
   result = messagebox.askyesno("Delete state", "Delete currently selected state which I could probably go get the name of but?")
@@ -127,29 +126,47 @@ def e_askMakeState(event):
     o_board.loadFromMachine(machine)
     o_board.updateSelection(o_board.selection, "STATE")
 
+
+
+
+def checkForWin():
+  results = machine.validate()
+  winStatus = results[0]
+  if winStatus:
+    messagebox.showinfo("Passed!!!", "You Win! Test case complete! we only had the budget for one test case sorry. \nalso we don't have like. \na prize or anything so.")
+  else:
+    if results[1] == "mismatch":
+      messagebox.showerror("Mismatch!", "One or more outputs were incorrect for the given inputs!")
+
 def e_stepMachine(event):
   MAINSTATE = "TEST"
   o_board.action = "TEST"
   o_adjust.setInputEnabled(False)
-  trigger = "None"
   triggerList = PUZZLE.data["trigger"]
   tick = machine.pins["TICK"]
-  if tick > 0 and tick < len(triggerList):
-    trigger = triggerList[tick]
-  machine.takeStep(trigger)
-  if machine.checkStep(PUZZLE.data["outputs"][tick]):
-    o_timeline.highlight(tick,"okay")
+  if tick < 0:
+    machine.takeStep("None")
+    o_board.updateCurrent(machine.currentStateName)
+  elif tick > len(triggerList) - 1:
+    checkForWin()
+    e_resetMachine(event)
   else:
-    o_timeline.highlight(tick,"mismatch")
-  o_board.updateCurrent(machine.currentStateName)
-  pass
+    trigger = triggerList[tick]
+    machine.takeStep(trigger)
+    if machine.checkStep(PUZZLE.data["outputs"][tick]):
+      o_timeline.highlight(tick,"okay")
+    else:
+      o_timeline.highlight(tick,"mismatch")
+    o_board.updateCurrent(machine.currentStateName)
 def e_resetMachine(event):
   MAINSTATE = "EDIT"
   o_board.action = "SELECT"
   o_adjust.setInputEnabled(True)
   machine.reset()
-  o_board.updateCurrent(None)
+  for i in range(len(PUZZLE.data["trigger"])):
+    o_timeline.highlight(i,"clear")
   pass
+  o_board.updateCurrent(None)
 
 o_board.setupHigherEvents({
   "e_updateSelection" : e_updateSelection
@@ -161,6 +178,10 @@ o_adjust.setupHigherEvents({
   "e_askDeleteTransition" : e_askDeleteTransition,
   "e_askMakeTransition" : e_askMakeTransition
   })
+
+
+
+
 
 def testMachineSetup():
   testStates = ("Zero","One","Two","Three","Four")

@@ -273,13 +273,11 @@ class timelineControls():
     self.root = root
     superframe = tk.LabelFrame(root, text = "Controls", height=120, relief = tk.SUNKEN, borderwidth = 2)
     self.superframe = superframe
-    self.buttons["stop"] = tk.Button(superframe, text = "HALT")
-    self.buttons["run"] = tk.Button(superframe, text = "RUN")
-    self.buttons["step"] = tk.Button(superframe, text = "STEP")
+    self.buttons["stop"] = tk.Button(superframe, text = "RESET", font = "* 12")
+    self.buttons["step"] = tk.Button(superframe, text = "STEP", font = "* 12")
   def packButtons(self):
     self.buttons["stop"].grid(row = 0, column = 0)
-    self.buttons["run"].grid(row = 0, column = 1)
-    self.buttons["step"].grid(row = 0, column = 2)
+    self.buttons["step"].grid(row = 0, column = 1)
 
 class timeline():
   root = None
