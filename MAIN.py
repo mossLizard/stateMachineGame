@@ -11,16 +11,18 @@ from mechParts import *
 from uiParts import *
 from machine import *
 
+FONTS = {"big" : "* 24",
+         "medium" : "* 16"}
 
 PUZZLE = puzzle()
 def puzzleSelection():
   root_selector = tk.Tk()
-  root_selector.geometry("400x200")
-  tk.Label(root_selector, text = "Select a 'puzzle':").pack()
+  root_selector.geometry("300x200")
+  tk.Label(root_selector, text = "Select a 'puzzle':", font = FONTS["big"]).pack()
   def selectP1(event):
     PUZZLE.genPreset_turnstile()
     root_selector.destroy()
-  bttn1 = tk.Button(root_selector, text = "Turnstile")
+  bttn1 = tk.Button(root_selector, text = "Turnstile", font = FONTS["medium"])
   bttn1.bind("<Button-1>",selectP1)
   bttn1.pack()
   root_selector.mainloop()
