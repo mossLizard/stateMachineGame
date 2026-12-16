@@ -1,4 +1,5 @@
 import tkinter as tk
+import math
 from tkinter import ttk
 
 def rotateVector(vector, angle):

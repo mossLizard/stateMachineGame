@@ -14,7 +14,7 @@ FONTS = {"big" : "* 24",
 PUZZLE = puzzle()
 def puzzleSelection():
   root_selector = tk.Tk()
-  root_selector.geometry("300x200")
+  root_selector.geometry("300x300")
   tk.Label(root_selector, text = "Select a 'puzzle':", font = FONTS["big"]).pack()
   def selectP1(event):
     PUZZLE.genPreset_turnstile()
@@ -34,6 +34,12 @@ def puzzleSelection():
   bttn3 = tk.Button(root_selector, text = "Compass", font = FONTS["medium"])
   bttn3.bind("<Button-1>",selectP3)
   bttn3.pack()
+  def selectP4(event):
+    PUZZLE.genPreset_timer()
+    root_selector.destroy()
+  bttn4 = tk.Button(root_selector, text = "Timer", font = FONTS["medium"])
+  bttn4.bind("<Button-1>",selectP4)
+  bttn4.pack()
   def selectP0(event):
     PUZZLE.genPreset_free()
     root_selector.destroy()

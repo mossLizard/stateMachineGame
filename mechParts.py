@@ -116,6 +116,35 @@ class puzzle():
       sto["outputs"].append(sto["alp_output"][state + 1])
     self.data = sto
     return sto
+  
+  def genPreset_timer(self, length = 24, seed = 0):
+    sto = {"trigger" : ["None"],"outputs" : ["Tick"],
+      "empty" : ["None"],
+      "alp_trigger" : ["None", "Stop"],
+      "alp_output" : ["None", "Tick", "Tock"],
+           "desc" : "Installed in a timer chip. When NOT PAUSED, outputs Tick every 4th frame, and Tock 2 frames after. Can be stopped, and it will resume if stop is pressed a second time."}
+    acc = 0
+    paused = False
+    for i in range(length-1):
+      sto["empty"].append("None")
+      choice = random.randint(0,3)
+      if choice == 0:
+        sto["trigger"].append("Stop")
+        paused = not(paused)
+      else:
+        sto["trigger"].append("None")
+      if paused:
+        sto["outputs"].append("None")
+      else:
+        acc = (acc + 1)%4
+        if acc == 0:
+          sto["outputs"].append("Tick")
+        elif acc == 2:
+          sto["outputs"].append("Tock")
+        else:
+          sto["outputs"].append("None")
+    self.data = sto
+    return sto
           
 
 class comparison():
