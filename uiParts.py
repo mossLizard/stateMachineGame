@@ -254,7 +254,7 @@ class timestrip():
       lastInput = thisInput
     stepAcc = 0
     for i in range(0,len(segments)):
-      print(segmentLength[i], "x", segments[i])
+      #print(segmentLength[i], "x", segments[i])
       segments[i].config(width=4*segmentLength[i])
       segments[i].grid(row = self.row, column = stepAcc, columnspan = segmentLength[i])
       stepAcc = stepAcc + segmentLength[i]
@@ -332,7 +332,7 @@ class transControls():
                                            width = 6, state = "readonly")
       self.boxes[box[0]].grid(row=box[1], column=box[2])
       def handler(event, whichBox = box[0]):
-        print(self.boxes[whichBox], whichBox, self.boxes[whichBox].current())
+        #print(self.boxes[whichBox], whichBox, self.boxes[whichBox].current())
         selcIndex = self.boxes[whichBox].current()
         selcItem = self.boxes[whichBox]["values"][selcIndex]
         self.higherEvents["e_transitionAdjusted"](event, whichBox, selcItem, self.boundTrans)

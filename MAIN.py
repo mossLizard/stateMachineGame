@@ -11,6 +11,24 @@ from mechParts import *
 from uiParts import *
 from machine import *
 
+
+PUZZLE = puzzle()
+def puzzleSelection():
+  root_selector = tk.Tk()
+  root_selector.geometry("400x200")
+  tk.Label(root_selector, text = "Select a 'puzzle':").pack()
+  def selectP1(event):
+    PUZZLE.genPreset_turnstile()
+    root_selector.destroy()
+  bttn1 = tk.Button(root_selector, text = "Turnstile")
+  bttn1.bind("<Button-1>",selectP1)
+  bttn1.pack()
+  root_selector.mainloop()
+puzzleSelection()
+print("PUZZLEDATA",PUZZLE.data)
+
+
+
 def circle(position, radius, resolution):
   outbox = []
   for i in range(resolution):

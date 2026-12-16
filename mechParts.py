@@ -1,4 +1,5 @@
 import tkinter as tk
+import random
 #from util import *
 
 
@@ -7,19 +8,47 @@ class solution():
   puzzlePath = ""
   solutionSubPath = ""
   def __init__(self, path = "", subPath = ""):
-    super()
+    pass
 
 class puzzle():
-  name = ""
-  path = ""
-  def __init__(self, path = "", isDummy = False, isResponsive = False):
-    self.isDummy = isDummy
-    if isDummy:
-      self.name = "dummy"
-      self.path = None
-      self.isResponsive = isResponsive
-  def genTestCase(self, index, ofset, delay):
-    return {"NYI"}
+  def __init__(self):
+    self.data = {}
+    self.cases = []
+    pass
+  def fillTestCases(self, length, number):
+    pass
+  def genPreset_turnstile(self, length = 32, seed = 0):
+    sto = {"trigger" : [],"outputs" : [],
+      "alp_trigger" : ["None","Coin", "Push"],
+      "alp_output" : ["None","Turn"]}
+    state = "LOCKED"
+    self.runner = self.genPreset_turnstile
+    for i in range(length):
+      if state == "LOCKED":
+        choice = random.randint(0,5)
+        if choice == 0:
+          sto["trigger"].append("Push")
+        elif choice == 1:
+          sto["trigger"].append("Coin")
+          state = "UNLOCKED"
+        else:
+          sto["trigger"].append("None")
+        sto["outputs"].append("None")
+      else:
+        choice = random.randint(0,5)
+        if choice == 0:
+          sto["trigger"].append("Push")
+          sto["outputs"].append("Turn")
+          state = "LOCKED"
+        elif choice == 1:
+          sto["trigger"].append("Coin")
+          sto["outputs"].append("None")
+        else:
+          sto["trigger"].append("None")
+          sto["outputs"].append("None")
+    self.data = sto
+    return sto
+          
 
 class comparison():
   left = "MEM"

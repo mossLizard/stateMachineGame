@@ -3,7 +3,6 @@ from mechParts import *
 class machine():
   currentStateName = None
   initialStateName = None
-  puzzle = puzzle(isDummy = True) #dummy puzzle
   allStates = {} # ALL states tracked by the machine; indexed by name
   allTransitions = {} # transitions to new states; indexed by origin state name
   mechParameters = {} # maths inputs
