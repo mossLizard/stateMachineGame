@@ -98,20 +98,20 @@ class puzzle():
     self.data = sto
     return sto
   def genPreset_compass(self, length = 24, seed = 0):
-    sto = {"trigger" : [],"outputs" : [],
-      "empty" : [],
+    sto = {"trigger" : ["None"],"outputs" : ["East"],
+      "empty" : ["None"],
       "alp_trigger" : ["None", "Left", "Right"],
       "alp_output" : ["None", "North", "East", "South", "West"],
-           "desc" : "Installed in a coin-operated turnstile that starts locked. When a coin is added, the machine unlocks, allowing it to turn when pushed, before locking again."}
-    state = 0
-    for i in range(length):
+           "desc" : "Installed in a 'compass' for dead reckoning navigation. Starts pointing east, assumes turns are 90 degrees exactly."}
+    state = 1
+    for i in range(length-1):
       sto["empty"].append("None")
-      choice = random.randint(0,3)
+      choice = random.randint(0,2)
       if choice == 0:
         sto["trigger"].append("Right")
         state = (state + 1)%4
       elif choice == 1:
-        sto["trigger"].append("Right")
+        sto["trigger"].append("Left")
         state = (state - 1)%4
       else:
         sto["trigger"].append("None")

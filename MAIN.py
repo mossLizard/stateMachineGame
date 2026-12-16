@@ -31,6 +31,12 @@ def puzzleSelection():
   bttn2 = tk.Button(root_selector, text = "Gumball Machine", font = FONTS["medium"])
   bttn2.bind("<Button-1>",selectP2)
   bttn2.pack()
+  def selectP3(event):
+    PUZZLE.genPreset_compass()
+    root_selector.destroy()
+  bttn3 = tk.Button(root_selector, text = "Compass", font = FONTS["medium"])
+  bttn3.bind("<Button-1>",selectP3)
+  bttn3.pack()
   def selectP0(event):
     PUZZLE.genPreset_free()
     root_selector.destroy()
