@@ -7,12 +7,9 @@ class machine():
   allTransitions = {} # transitions to new states; indexed by origin state name
   mechParameters = {} # maths inputs
   pins = {"MEM" : 0, "TICK" : -1}# i/o puzzle pins. Always includes MEM.
-  flags = {}
+  flags = {"mismatch" = False, fellInThePit = False}
     # mismatch : Found a mismatch in this test case
     # fellInThePit : Entered a "pit" state that has no exit transitions.
-    # breakpoint : reached a breakpoint; pause unless in verifying stage
-    # autoplaying : If true, the machine advances to the next test case automatically.
-    # verifying : True when the machine is running test cases in the background to verify a solution.
   def __init__(self):
     super()
 
@@ -108,7 +105,16 @@ class machine():
   def reset(self):
     self.currentStateName = self.initialStateName
     self.pins = {"MEM" : 0, "TICK" : -1}
-    
+    self.flags = {"mismatch" = False, fellInThePit = False}
+  def checkStep(self, realOutput):
+    if self.output != realOutput:
+      self.flags["mismatch"] = True
+      return False
+    return True
+  def validate(self):
+    if self.flags["mismatch"]:
+      return False
+    return True
 
   def takeStep(self, trigger, loud = True):
     currentStateName = self.currentStateName
@@ -161,7 +167,7 @@ class machine():
                          output = self.output
           ))
         print()
-
+      return output
           
     else:
       self.flags["fellInThePit"] = True
