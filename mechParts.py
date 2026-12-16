@@ -17,14 +17,41 @@ class puzzle():
     pass
   def fillTestCases(self, length, number):
     pass
+  def genPreset_free(self, length = 24, seed = 0):
+    sto = {"trigger" : [],"outputs" : [],
+      "empty" : [],
+      "alp_trigger" : ["None","in"],
+      "alp_output" : ["None","out"],
+           "desc" : "test"}
+    for i in range(length):
+      sto["trigger"].append("None")
+      sto["outputs"].append("None")
+      sto["empty"].append("None")
+    self.data = sto
+    return sto
+  def genPreset_gumballs(self, length = 24, seed = 0):
+    sto = {"trigger" : [],"outputs" : [],
+      "empty" : [],
+      "alp_trigger" : ["None","in"],
+      "alp_output" : ["None","out"],
+           "desc" : "Installed in a gumball machine. Gumballs are 20 cash exactly. Turning the knob when less than 20c is in the machine Returns any stored coins. Turning it with 20c in dispenses a gumball. The machine returns a Full signal if it would go above 20c."}
+    for i in range(length):
+      sto["trigger"].append("None")
+      sto["outputs"].append("None")
+      sto["empty"].append("None")
+    self.data = sto
+    return sto
+  
   def genPreset_turnstile(self, length = 24, seed = 0):
     sto = {"trigger" : ["Push","Coin","Push","None","Coin","Coin","Push"],"outputs" : ["None","None","Turn","None","None","None","Turn"],
       "empty" : ["None","None","None","None","None","None","None"],
       "alp_trigger" : ["None","Coin", "Push"],
-      "alp_output" : ["None","Turn"]}
+      "alp_output" : ["None","Turn"],
+           "desc" : "Installed in a coin-operated turnstile that starts locked. When a coin is added, the machine unlocks, allowing it to turn when pushed, before locking again."}
     state = "LOCKED"
     self.runner = self.genPreset_turnstile
     for i in range(length - 7):
+      sto["empty"].append("None")
       if state == "LOCKED":
         choice = random.randint(0,2)
         if choice == 0:

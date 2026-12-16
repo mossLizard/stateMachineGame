@@ -25,6 +25,12 @@ def puzzleSelection():
   bttn1 = tk.Button(root_selector, text = "Turnstile", font = FONTS["medium"])
   bttn1.bind("<Button-1>",selectP1)
   bttn1.pack()
+  def selectP0(event):
+    PUZZLE.genPreset_free()
+    root_selector.destroy()
+  bttn2 = tk.Button(root_selector, text = "Nothing", font = FONTS["medium"])
+  bttn2.bind("<Button-1>",selectP0)
+  bttn2.pack()
   root_selector.mainloop()
 puzzleSelection()
 print("PUZZLEDATA",PUZZLE.data)
@@ -133,7 +139,7 @@ def checkForWin():
   results = machine.validate()
   winStatus = results[0]
   if winStatus:
-    messagebox.showinfo("Passed!!!", "You Win! Test case complete! we only had the budget for one test case sorry. \nalso we don't have like. \na prize or anything so.")
+    messagebox.showinfo("Passed!!!", "You Win! Test case complete! \nwe only had the budget for one test case sorry. \nalso we don't have \nlike. \na prize or anything so......")
   else:
     if results[1] == "mismatch":
       messagebox.showerror("Mismatch!", "One or more outputs were incorrect for the given inputs!")
