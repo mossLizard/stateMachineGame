@@ -180,7 +180,9 @@ if __name__ == "__main__"  :
   o_timeline.controls.buttons["stop"].bind('<Button-1>',e_resetMachine)
   o_adjust.setInputEnabled(True)
 
-  o_timeline.testPop()
+  #o_timeline.testPop()
+  print(PUZZLE.data)
+  o_timeline.populate(PUZZLE.data)
   #o_board.drawTestShape()
   
   #o_board.drawStateCircle(mechState("TEST"),(60,60))

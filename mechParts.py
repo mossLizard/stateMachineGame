@@ -17,13 +17,13 @@ class puzzle():
     pass
   def fillTestCases(self, length, number):
     pass
-  def genPreset_turnstile(self, length = 32, seed = 0):
-    sto = {"trigger" : [],"outputs" : [],
+  def genPreset_turnstile(self, length = 24, seed = 0):
+    sto = {"trigger" : ["Push","Coin","Push","None","Coin","Coin","Push"],"outputs" : ["None","None","Turn","None","None","None","Turn"],
       "alp_trigger" : ["None","Coin", "Push"],
       "alp_output" : ["None","Turn"]}
     state = "LOCKED"
     self.runner = self.genPreset_turnstile
-    for i in range(length):
+    for i in range(length - 7):
       if state == "LOCKED":
         choice = random.randint(0,5)
         if choice == 0:

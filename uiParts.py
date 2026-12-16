@@ -216,7 +216,7 @@ class board():
 class timestrip():
   root = None
   segments = list()
-  timelineFont = None
+  font = "consolas 10"
   def __init__(self, root, row):
     self.root = root
     superframe = tk.Frame(root, height=30, width = 700)
@@ -231,9 +231,9 @@ class timestrip():
   def makeSegment(self, thisInput):
     isBlankSegment = (thisInput == "None" or thisInput == None)
     if isBlankSegment:
-      return(tk.Label(self.root, relief = tk.RIDGE, borderwidth = 1, text = ""))
+      return(tk.Label(self.root, relief = tk.SUNKEN, borderwidth = 1, text = "", font=self.font))
     else:
-      return(tk.Label(self.root, relief = tk.RAISED, borderwidth = 1, text = thisInput))
+      return(tk.Label(self.root, relief = tk.RAISED, borderwidth = 1, text = thisInput, font=self.font))
   def clear(self):
     for seg in segments:
       seg.destroy()
@@ -245,14 +245,14 @@ class timestrip():
     segmentLength = list() # how many time steps each input lasts
     for i in range(0,len(inbox)):
       thisInput = inbox[i]
-      if i == 0 or thisInput != lastInput: # always draw first segment
+      if True or i == 0 or thisInput != lastInput: # always draw first segment
         thisSegment = self.makeSegment(thisInput)
         segments.append(thisSegment)
         segmentLength.append(1)
       elif thisInput == lastInput:
         segmentLength[len(segmentLength)-1] = segmentLength[len(segmentLength)-1] + 1
       lastInput = thisInput
-    stepAcc = 0
+    stepAcc = 1 #start at 1 to make room for title
     for i in range(0,len(segments)):
       #print(segmentLength[i], "x", segments[i])
       segments[i].config(width=4*segmentLength[i])
@@ -300,8 +300,15 @@ class timeline():
       #self.strips[i].superframe.grid(row=0,column = i)
     self.strips[i].adjustCols(15)
   ## populate timeline based on lists o inputs and outputs
-  def populate(self, rang, inbox, outbox, pins = list()):
-    pass
+  def populate(self, data):
+    self.strips = list()
+    trigger = data["trigger"]
+    outputs = data["outputs"]
+    self.strips.append(timestrip(self.bars, 0))
+    self.strips.append(timestrip(self.bars, 1))
+    self.strips[0].populate(trigger)
+    self.strips[1].populate(outputs)
+  ## populate timeline based on lists o inputs and outputs
   def clear(self):
     pass
 
